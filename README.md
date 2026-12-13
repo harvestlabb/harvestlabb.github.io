@@ -1,5 +1,7 @@
 # 머니 툴박스 (Money Toolbox)
 
+**배포 주소: https://harvestlabb.github.io** (GitHub Pages, `harvestlabb/harvestlabb.github.io` 저장소 `main` 브랜치)
+
 공모주 청약 일정 · 배당 세후 실수령액 · 주말부부 월세 세액공제 · 고향사랑기부금 · 기프티콘 잔액 환불을
 한 화면에서 계산하는 정적 웹앱입니다. 데이터 JSON만 갱신하면 매일 내용이 바뀌는 구조입니다.
 
@@ -16,14 +18,19 @@ money-toolbox/
 안에 내장된 같은 내용의 데이터를 그대로 사용합니다. 그래서 **JSON을 고치면 사이트가 갱신되고,
 JSON이 없어도 화면은 절대 비지 않습니다.**
 
-## GitHub Pages 배포
+## GitHub Pages 배포 (완료됨)
+
+- 저장소: `harvestlabb/harvestlabb.github.io` (public) — 사용자 사이트 저장소라서 이 저장소의 `main`이 곧 https://harvestlabb.github.io 입니다.
+- Pages: Source `Deploy from a branch` / `main` / `/ (root)`, `.nojekyll` 포함.
+- 갱신 방법: `data/schedule.json` 수정 → `git add -A && git commit -m "일정 갱신" && git push` → 1~2분 뒤 사이트 반영.
+
+새 저장소로 옮길 때만 아래를 따릅니다.
 
 1. 새 저장소를 만들고 이 폴더의 내용을 **저장소 루트**에 올립니다. (`index.html`, `data/`가 루트에 오도록)
    ```
    git init && git add . && git commit -m "money toolbox v1"
    git branch -M main && git remote add origin <저장소 주소> && git push -u origin main
-   ```
-2. GitHub → Settings → Pages → Source를 `Deploy from a branch`, Branch를 `main` / `/ (root)`로 저장.
+   ```2. GitHub → Settings → Pages → Source를 `Deploy from a branch`, Branch를 `main` / `/ (root)`로 저장.
 3. 1~2분 뒤 `https://<아이디>.github.io/<저장소>/` 에서 열립니다.
    (저장소 이름을 `<아이디>.github.io`로 만들면 `https://<아이디>.github.io/`)
 4. 커스텀 도메인을 붙일 때는 루트에 `CNAME` 파일을 추가합니다.
