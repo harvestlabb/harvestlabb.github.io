@@ -44,7 +44,9 @@ body{
   background:var(--bg); color:var(--ink); font-family:var(--sans);
   font-size:15.5px; line-height:1.55; -webkit-font-smoothing:antialiased;
   padding-bottom:calc(74px + env(safe-area-inset-bottom));
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
 }
+input,textarea,select,.selectable{-webkit-user-select:text; user-select:text; -webkit-touch-callout:default}
 h1,h2,h3,p{margin:0}
 button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
 input,select{font-family:inherit;color:inherit}
@@ -321,9 +323,68 @@ footer b{color:var(--ink-2)}
     border:1px solid var(--line); box-shadow:0 10px 28px rgba(13,39,64,.14);
   }
 }
+
+/* ---------- 워터마크 ---------- */
+.wm{
+  position:fixed; inset:0; width:100%; height:100%; z-index:5;
+  pointer-events:none; -webkit-user-select:none; user-select:none;
+  color:var(--ink); opacity:.052;
+}
+@media (prefers-color-scheme: dark){ .wm{color:#dfeaf3; opacity:.05} }
+
+/* ---------- 참고용 안내 · 면책 고지 ---------- */
+.notice{
+  margin:14px 0 2px; padding:13px 14px; border-radius:16px;
+  background:var(--amber-soft); border:1px solid rgba(214,158,46,.34);
+  box-shadow:var(--shadow);
+}
+.notice-h{display:flex;align-items:center;gap:7px;font-size:12.6px;font-weight:700;color:var(--amber);line-height:1.4}
+.notice-badge{
+  flex:none; font-size:9.8px; font-weight:800; letter-spacing:.04em;
+  color:#6b4a0d; background:#f6e0b0; border-radius:999px; padding:3px 8px;
+}
+@media (prefers-color-scheme: dark){ .notice-badge{color:#2b2413;background:#e6c988} }
+.notice p{margin-top:7px; font-size:11.9px; line-height:1.62; color:var(--ink-2)}
+.notice p b{color:var(--ink);font-weight:700}
+.notice details{margin-top:8px}
+.notice summary{
+  list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:5px;
+  font-size:11.4px; font-weight:700; color:var(--amber);
+  border-bottom:1px solid rgba(214,158,46,.5); padding-bottom:1px;
+}
+.notice summary::-webkit-details-marker{display:none}
+.notice summary::after{content:"⌄"; font-size:11px}
+.notice details[open] summary::after{content:"⌃"}
+.notice-links{margin-top:6px !important; font-size:11.2px !important; line-height:1.7}
+.notice-links a{color:var(--amber); font-weight:700; text-decoration:none; border-bottom:1px solid rgba(214,158,46,.5)}
+.out .lab{display:flex; align-items:center; flex-wrap:wrap; gap:6px}
+.reftag{
+  flex:none; font-size:9.5px; font-weight:800; letter-spacing:.02em;
+  color:#ffe6b8; background:rgba(255,221,166,.22); border:1px solid rgba(255,221,166,.55);
+  border-radius:999px; padding:2px 7px; line-height:1.4;
+}
+
+/* ---------- 푸터 면책 · 출처 ---------- */
+.foot-disc{
+  margin-bottom:8px; padding:11px 12px; border-radius:12px; font-size:10.9px; line-height:1.68;
+  background:var(--card-2); border:1px solid var(--line); color:var(--ink-2);
+}
+.foot-disc b{color:var(--ink); font-weight:700}
+.foot-src{margin:0 0 8px; font-size:10.7px; line-height:1.65; color:var(--ink-3)}
+.foot-src b{color:var(--ink-2)}
+footer .copy{display:block; margin-top:7px; font-weight:700; letter-spacing:.02em; color:var(--ink-2)}
 </style>
 </head>
 <body>
+
+<svg class="wm" id="wm" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <defs>
+    <pattern id="wmPat" width="300" height="122" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="0" y="16" font-size="12.5" font-weight="700" font-family="Pretendard, 'Malgun Gothic', sans-serif" letter-spacing="1.2" fill="currentColor">© HarvestLab · 무단 복제 금지</text>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#wmPat)"/>
+</svg>
 
 <header class="hero">
   <div class="hero-in">
@@ -342,6 +403,17 @@ footer b{color:var(--ink-2)}
 </header>
 
 <main>
+
+  <section class="notice" id="disclaimer" aria-label="참고용 안내 및 면책 고지">
+    <div class="notice-h"><span class="notice-badge">참고용</span>계산 결과와 일정 정보는 참고용 시뮬레이션입니다</div>
+    <p>공모주·배당·연말정산·퇴직금·대출·예적금 계산 결과와 일정 정보는 공개된 법령·공시·세법을 바탕으로 한 <b>참고용 시뮬레이션</b>이며, <b>특정 종목의 매수·매도 추천이나 투자 권유가 아닙니다.</b> 개인별 소득·공제 요건·시장 상황에 따라 실제 세액과 수익이 달라질 수 있습니다.</p>
+    <details>
+      <summary>면책 고지 전문 보기</summary>
+      <p>본 사이트의 공모주·배당·연말정산·퇴직금·대출·예적금 계산 결과와 일정 정보는 공개된 법령·공시·세법을 바탕으로 한 <b>참고용 시뮬레이션</b>이며, <b>특정 종목의 매수·매도 추천이나 투자 권유가 아닙니다.</b> 개인별 소득·공제 요건·시장 상황에 따라 실제 세액과 수익이 달라질 수 있으며 <b>100% 정확성이나 투자 결과를 보장하지 않습니다.</b> 실제 세무·법률·투자 판단 및 분쟁 해결은 세무사·법조인 등 해당 분야 전문가와 상담 후 진행하시기 바랍니다.</p>
+      <p class="notice-links">공식 확인 <a href="https://dart.fss.or.kr" target="_blank" rel="noopener">금융감독원 DART</a> · <a href="https://www.krx.co.kr" target="_blank" rel="noopener">한국거래소(KRX)</a> · <a href="https://seibro.or.kr" target="_blank" rel="noopener">한국예탁결제원 SEIBro</a> · <a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청</a> · <a href="https://www.law.go.kr" target="_blank" rel="noopener">법령정보센터</a></p>
+      <p class="notice-links">도움받을 곳 <a href="tel:1332">금융감독원 1332</a> · <a href="tel:126">국세상담센터 126</a></p>
+    </details>
+  </section>
 
   <!-- ============ 01 공모주 ============ -->
   <section class="panel on" id="panel-ipo" role="tabpanel" aria-label="공모주·청약 캘린더">
@@ -412,7 +484,7 @@ footer b{color:var(--ink-2)}
       </div>
 
       <div class="out">
-        <div class="lab">필요 증거금</div>
+        <div class="lab">필요 증거금<span class="reftag">참고용</span></div>
         <div class="big" id="smDeposit">0<em>원</em></div>
         <div class="orow"><span>균등배정 기대 <span style="color:#8aa7bd">(최소 청약 시)</span></span><b id="smEq">1주</b></div>
         <div class="orow"><span>비례배정 기대</span><b id="smProp">0.00주</b></div>
@@ -459,7 +531,7 @@ footer b{color:var(--ink-2)}
         <summary>Q. 상장 첫날 바로 팔아야 하나요?</summary>
         <div class="dbody"><p>정해진 정답은 없습니다. 상장일부터 매도할 수 있고 첫날 가격 변동이 가장 큽니다. 기관 보호예수 물량이 풀리는 일정과 유통 가능 물량을 함께 확인하고, 공모가 대비 시초가가 어느 수준에서 형성됐는지를 보고 판단하세요.</p></div>
       </details>
-      <p class="srcline"><b>출처</b> · 금융감독원 전자공시시스템(DART) 증권신고서 · 38커뮤니케이션 공모일정 · 금융투자협회 「증권 인수업무 등에 관한 규정」(균등배정) · 각 증권사 청약 공지</p>
+      <p class="srcline"><b>출처</b> · 금융감독원 전자공시시스템(DART) 증권신고서 · 한국거래소(KRX) 공시 · 한국예탁결제원 SEIBro 배정·상장 정보 · 38커뮤니케이션 공모일정 · 금융투자협회 「증권 인수업무 등에 관한 규정」(균등배정) · 각 증권사 청약 공지</p>
     </div>
   </section>
 
@@ -512,7 +584,7 @@ footer b{color:var(--ink-2)}
       </div>
 
       <div class="out">
-        <div class="lab">일반계좌 실수령 (15.4% 원천징수)</div>
+        <div class="lab">일반계좌 실수령 (15.4% 원천징수)<span class="reftag">참고용</span></div>
         <div class="big" id="dvGeneralWon">0<em>원</em></div>
         <div class="orow"><span>세전 배당금</span><b id="dvGross">0원</b></div>
         <div class="orow"><span>배당수익률(세전)</span><b id="dvYield">0%</b></div>
@@ -555,7 +627,7 @@ footer b{color:var(--ink-2)}
         <div class="tile hit"><span>마지막 매수일</span><b id="dlLast">-</b><em id="dlLastDow">&nbsp;</em></div>
       </div>
       <div class="out">
-        <div class="lab">오늘 기준</div>
+        <div class="lab">오늘 기준<span class="reftag">참고용</span></div>
         <div class="big" id="dlDday">-</div>
         <div class="orow"><span>배당기준일</span><b id="dlRec">-</b></div>
         <div class="orow dim"><span>결제 기준</span><b id="dlSettle">T+2</b></div>
@@ -598,7 +670,7 @@ footer b{color:var(--ink-2)}
         <summary>Q. 미국 배당도 이 계산기로 보면 되나요?</summary>
         <div class="dbody"><p>미국 주식은 미국에서 15%를 먼저 원천징수하고 국내에서 정산하는 구조라, 이 계산기의 15.4%와 숫자가 맞지 않습니다. 이 사이트에서는 배당락·마지막 매수일 계산에만 미국 시장(결제 T+1)을 반영합니다. 세후 금액은 증권사 배당 지급 내역으로 확인하세요.</p></div>
       </details>
-      <p class="srcline"><b>출처</b> · 소득세법 제16조(이자·배당소득)·제129조(원천징수세율 14%) · 지방소득세법(소득분 10%) · 조세특례제한법 제91조의18(개인종합자산관리계좌) · 국세청 금융소득 종합과세 안내 · 한국예탁결제원 배당 일정</p>
+      <p class="srcline"><b>출처</b> · 소득세법 제16조(이자·배당소득)·제129조(원천징수세율 14%) · 지방소득세법(소득분 10%) · 조세특례제한법 제91조의18(개인종합자산관리계좌) · 국세청 금융소득 종합과세 안내 · 한국거래소(KRX) 배당공시(배당락) · 한국예탁결제원 SEIBro 배당 일정</p>
     </div>
   </section>
 
@@ -646,7 +718,7 @@ footer b{color:var(--ink-2)}
       </div>
 
       <div class="out">
-        <div class="lab">예상 세액공제 (환급 재원)</div>
+        <div class="lab">예상 세액공제 (환급 재원)<span class="reftag">참고용</span></div>
         <div class="big" id="rtCredit">0<em>원</em></div>
         <div class="orow"><span>연간 월세액</span><b id="rtAnnual">0원</b></div>
         <div class="orow"><span>공제 대상 금액 <span style="color:#8aa7bd">(합산 1,000만 한도)</span></span><b id="rtBase">0원</b></div>
@@ -677,7 +749,7 @@ footer b{color:var(--ink-2)}
       <label class="check" style="margin-top:8px"><input type="checkbox" id="dnDisaster"><span>특별재난지역 지자체에 기부 (20만 원 초과분 33% 공제)</span></label>
 
       <div class="out">
-        <div class="lab">세액공제 + 답례품 = 실질 혜택</div>
+        <div class="lab">세액공제 + 답례품 = 실질 혜택<span class="reftag">참고용</span></div>
         <div class="big" id="dnNet">0<em>원</em></div>
         <div class="orow"><span>세액공제</span><b id="dnCredit">0원</b></div>
         <div class="orow"><span>답례품 포인트 (30%)</span><b id="dnGift">0원</b></div>
@@ -726,7 +798,7 @@ footer b{color:var(--ink-2)}
         <summary>Q. 답례품은 현금으로 받나요?</summary>
         <div class="dbody"><p>지자체 포인트로 받습니다. 기부액의 30% 한도이고 유효기간은 5년이며, 해당 지자체 안에서만 쓸 수 있습니다. 현금으로 돌려받는 것이 아니므로 ‘기부금 환급’이 아니라 ‘포인트 혜택’으로 보는 것이 정확합니다.</p></div>
       </details>
-      <p class="srcline"><b>출처</b> · 조세특례제한법 제95조의2(월세액 세액공제) · 소득세법 제59조의4(세액공제) · 「고향사랑 기부금에 관한 법률」 및 시행령 · 국세청 연말정산 미리보기·고향사랑기부금 안내</p>
+      <p class="srcline"><b>출처</b> · 조세특례제한법 제95조의2(월세액 세액공제)·제58조(고향사랑 기부금 세액공제) · 소득세법 제59조의4(세액공제) · 「고향사랑 기부금에 관한 법률」 및 시행령 · 국세청 연말정산 종합안내·기부금 세액공제 안내</p>
     </div>
   </section>
 
@@ -772,7 +844,7 @@ footer b{color:var(--ink-2)}
       <div class="barlab"><span id="rfUsedLab">사용률 0%</span><span id="rfThreshLab">환불 기준 60%</span></div>
 
       <div class="out">
-        <div class="lab">현금으로 돌려받는 금액</div>
+        <div class="lab">현금으로 돌려받는 금액<span class="reftag">참고용</span></div>
         <div class="big" id="rfCash">0<em>원</em></div>
         <div class="orow"><span>남은 잔액</span><b id="rfBal">0원</b></div>
         <div class="orow hl"><span>포인트로 환불</span><b id="rfPoint">0원</b></div>
@@ -877,7 +949,7 @@ footer b{color:var(--ink-2)}
       </div>
 
       <div class="out">
-        <div class="lab">예상 세후 실수령액</div>
+        <div class="lab">예상 세후 실수령액<span class="reftag">참고용</span></div>
         <div class="big" id="svNet">0<em>원</em></div>
         <div class="orow"><span>세전 퇴직금</span><b id="svGross">0원</b></div>
         <div class="orow dim"><span>근속연수 <span style="color:#8aa7bd">/ 1일 평균임금</span></span><b id="svTenure">-</b></div>
@@ -917,7 +989,7 @@ footer b{color:var(--ink-2)}
       </div>
 
       <div class="out">
-        <div class="lab">원리금균등 월 상환액</div>
+        <div class="lab">원리금균등 월 상환액<span class="reftag">참고용</span></div>
         <div class="big" id="lnMonthly">0<em>원</em></div>
         <div class="orow"><span>총 상환액</span><b id="lnTotal">0원</b></div>
         <div class="orow hl"><span>총 이자</span><b id="lnInterest">0원</b></div>
@@ -967,7 +1039,7 @@ footer b{color:var(--ink-2)}
       </div>
 
       <div class="out">
-        <div class="lab">세후 만기 수령액 (일반과세 15.4%)</div>
+        <div class="lab">세후 만기 수령액 (일반과세 15.4%)<span class="reftag">참고용</span></div>
         <div class="big" id="sgNet">0<em>원</em></div>
         <div class="orow"><span>원금 합계</span><b id="sgBase">0원</b></div>
         <div class="orow"><span>세전 이자</span><b id="sgInt">0원</b></div>
@@ -1033,9 +1105,11 @@ footer b{color:var(--ink-2)}
 </nav>
 
 <footer>
+  <div class="foot-disc"><b>면책 고지</b> · 본 사이트의 공모주·배당·연말정산·퇴직금·대출·예적금 계산 결과와 일정 정보는 공개된 법령·공시·세법을 바탕으로 한 <b>참고용 시뮬레이션</b>이며, <b>특정 종목의 매수·매도 추천이나 투자 권유가 아닙니다.</b> 개인별 소득·공제 요건·시장 상황에 따라 실제 세액과 수익이 달라질 수 있으며 <b>100% 정확성이나 투자 결과를 보장하지 않습니다.</b> 실제 세무·법률·투자 판단 및 분쟁 해결은 세무사·법조인 등 해당 분야 전문가와 상담 후 진행하시기 바랍니다.</div>
+  <p class="foot-src"><b>공식 출처</b> · 공모주·배당 일정은 금융감독원 전자공시시스템(DART)·한국거래소(KRX)·한국예탁결제원(SEIBro) 공시를 38커뮤니케이션 공모일정·각 증권사 공지와 대조해 정리합니다. 세금·금융 계산은 국세청 안내와 소득세법·조세특례제한법·근로자퇴직급여 보장법·고향사랑 기부금에 관한 법률·은행 여신거래기본약관을 기준으로 합니다. (매일 갱신)</p>
   <b>머니 툴박스</b> · 계산 결과는 참고용이며 투자·세무 판단의 최종 책임은 이용자에게 있습니다.<br>
-  공모주 데이터 출처: 38커뮤니케이션 공모일정 · DART 공시 · 각 증권사 공지 (매일 갱신)<br>
   <span class="flinks"><a href="https://harvestlabb.github.io/about.html">소개</a> · <a href="https://harvestlabb.github.io/privacy.html">개인정보처리방침</a> · <a href="https://harvestlabb.github.io/terms.html">이용약관</a> · <span class="fmail">문의 rargg1223@gmail.com</span></span>
+  <span class="copy">© HarvestLab · 무단 복제 금지</span>
 </footer>
 
 <script>
@@ -1314,7 +1388,7 @@ var Calc = { dividend: dividend, deadline: deadline, rent: rent, donation: donat
 /* ======================= 데이터 ======================= */
 var DATA = {
   updated_at: "2026-12-13T15:10:00+09:00",
-  source: "38커뮤니케이션 공모일정 · DART 공시 · 각 증권사 공지",
+  source: "38커뮤니케이션 공모일정 · DART 공시 · KRX·SEIBro 공시 · 각 증권사 공지",
   ipos: [
     { name:"데스틴파워", market:"코스닥", sub_start:"2026-12-11", sub_end:"2026-12-14", price:6000, broker:"한국투자증권", min_shares:10,
       note:"확정공모가 6,000원(희망밴드 하단 미만) · 기관 경쟁률 217.02:1 · 최소 10주 증거금 3만 원" },
@@ -1939,7 +2013,9 @@ boot();
 
 /* 정적 배포 시 data/schedule.json(또는 data.json)이 있으면 최신 데이터로 다시 그립니다.
    (미니앱에서는 네트워크가 막혀 있어 내장 데이터를 그대로 사용합니다.) */
-if (typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:$/.test(location.protocol)){
+var HOSTS = ['harvestlabb.github.io', 'localhost', '127.0.0.1'];
+if (typeof fetch === 'function' && typeof location !== 'undefined' &&
+    /^https?:$/.test(location.protocol) && HOSTS.indexOf(location.hostname) >= 0){
   (function(){
     var paths = ['data/schedule.json', 'data.json'], i = 0;
     function next(){
@@ -1958,6 +2034,26 @@ if (typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:$
     next();
   })();
 }
+
+/* ======================= 저작권 보호 (복사·드래그·단축키) ======================= */
+function freeEdit(t){
+  if (!t || !t.closest) return false;
+  return !!t.closest('input, textarea, select, .selectable');
+}
+document.addEventListener('contextmenu', function(e){
+  if (freeEdit(e.target)) return;
+  e.preventDefault();
+});
+document.addEventListener('dragstart', function(e){
+  if (freeEdit(e.target)) return;
+  e.preventDefault();
+});
+document.addEventListener('keydown', function(e){
+  var t = e.target;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
+  var k = (e.key || '').toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && (k === 'c' || k === 'a' || k === 's' || k === 'p')) e.preventDefault();
+});
 
 if (typeof window !== 'undefined' && window.__MT__ === undefined) window.__MT__ = { Calc: Calc, DATA: DATA };
 

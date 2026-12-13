@@ -1,5 +1,7 @@
 # 검증용 도구 (배포 불필요)
 tools/
+# 미니앱 업로드용 사본 (tools/build_miniapp.py가 생성, 배포 제외)
+miniapp/
 # 임시 파일
 .DS_Store
 *.tmp

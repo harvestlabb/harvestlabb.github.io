@@ -38,6 +38,32 @@ JSON이 없어도 화면은 절대 비지 않습니다.**
 각 탭 하단에는 **사용 가이드 + FAQ 4~5개 + 적용 법령·공식 출처**가 접이식(`<details>`)으로 붙어 있습니다.
 AdSense ‘콘텐츠 부족’ 심사를 겨냥한 부분이므로, 계산 로직을 고칠 때 이 설명도 같이 맞춰야 합니다.
 
+## 저작권 · 법적 방어 장치 (2026-12-13 적용)
+
+일상해결 툴박스(`life-toolbox/`)와 같은 수준으로 넣었습니다. `tools/verify.py`가 전부 검사합니다.
+
+| 장치 | 구현 | 확인하는 것 |
+|---|---|---|
+| 대각선 워터마크 | `<svg class="wm">` + `<pattern>` 인라인 SVG, `opacity:.052`, `pointer-events:none` | 외부 네트워크 로드 0, 클릭 방해 0, 투명도 0.045~0.06 |
+| 참고용 면책 3중 고지 | 상단 `#disclaimer` 배너 · 결과 카드 `.reftag` 9곳 · 하단 `.foot-disc` | 문구 3종(참고용 시뮬레이션 / 투자 권유 아님 / 100% 정확성 미보장) + 전문가 상담 권고 |
+| 공식 출처 | 탭별 `.srcline` + 푸터 `.foot-src` | DART·KRX·SEIBro·국세청·소득세법·조특법(제58조·제88조의2·제91조의18·제95조의2)·근로자퇴직급여 보장법·고향사랑기부금법 |
+| 불펌 방지 | `body{user-select:none}`, `contextmenu`/`dragstart`/`Ctrl+C·A·S·P` 차단, `input·textarea·select·.selectable` 예외 | 입력창은 정상 선택·복사 가능 |
+
+- 문구를 고칠 때는 상단 배너와 푸터를 **같이** 고쳐야 `verify.py`가 통과합니다(두 곳 모두 검사).
+- AdSense 스크립트·`ads.txt`·`google28458121b91dd3d8.html`·`data/schedule.json`·`/life/` 미추가는 검사에서 보존 여부를 확인합니다.
+- 결과 카드의 `참고용` 배지는 결과 카드마다 `<div class="lab">…<span class="reftag">참고용</span></div>` 형태입니다.
+
+## 미니앱 동기화 (Pickle)
+
+미니앱 `b75a57c2-1f79-4e8c-b97b-8334f8e2d052`는 웹 배포본과 같은 화면이되 **애드센스 스크립트만 뺀 사본**을 올립니다(외부 스크립트는 미니앱에서 경고가 남고 로드되지 않음).
+
+```bash
+python3 tools/build_miniapp.py            # miniapp/index.html 생성 (배포 제외, .gitignore)
+mini-app update b75a57c2-1f79-4e8c-b97b-8334f8e2d052 --file miniapp/index.html --seen <marker>
+```
+
+`index.html`을 고친 뒤에는 항상 위 두 줄을 같이 실행해 웹·미니앱을 맞춥니다.
+
 ## 사이트 안내 페이지 (AdSense 심사 요건)
 
 - `about.html` — 사이트 목적, 제공 계산기 표, 데이터 출처(38커뮤니케이션·DART·국세청·법령정보센터·공정위·금투협), 운영 방식, 문의 메일
