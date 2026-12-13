@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d2740">
+<title>사이트 소개 · 머니 툴박스</title>
+<meta name="description" content="머니 툴박스는 공모주 청약 일정, 배당 세후 수령액, 월세 세액공제, 고향사랑기부금, 기프티콘 환불, 퇴직금·대출·예적금을 계산하는 무료 생활 금융 도구 사이트입니다. 운영 방식과 데이터 출처, 문의처를 안내합니다.">
+<link rel="canonical" href="https://harvestlabb.github.io/about.html">
+<meta property="og:title" content="사이트 소개 · 머니 툴박스">
+<meta property="og:description" content="생활 금융 계산기 '머니 툴박스'의 목적, 데이터 출처, 운영 방식, 문의 안내.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://harvestlabb.github.io/about.html">
+<style>
+:root{
+  --bg:#f3f5f7; --card:#ffffff; --ink:#111f2b; --ink-2:#4d5e6e; --ink-3:#728190;
+  --line:#e2e8ee; --navy:#0d2740; --navy-3:#1e4d72; --em:#0e9f6e; --em-soft:#e6f6ef;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --display:"Black Han Sans","Pretendard",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0c1219; --card:#151f29; --ink:#e9f1f7; --ink-2:#a9bac8; --ink-3:#7b8c9b;
+         --line:#243444; --em-soft:#122c23; }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.66;-webkit-font-smoothing:antialiased}
+a{color:var(--navy-3)}
+@media (prefers-color-scheme: dark){ a{color:#7ec8f2} }
+.top{background:linear-gradient(158deg,#0b2137 0%,#17405f 58%,#0e2c47 100%);color:#eef6fb;padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
+.top .in{max-width:720px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:20px;color:#fff;text-decoration:none;letter-spacing:.2px}
+.brand .mark{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:#7ef0c0;color:#0b2137;font-family:var(--mono);font-size:15px;font-weight:700}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{font-size:12.5px;font-weight:600;color:#c8dbe9;text-decoration:none;padding:6px 9px;border-radius:8px}
+nav a[aria-current="page"]{background:rgba(255,255,255,.14);color:#fff}
+main{max-width:720px;margin:0 auto;padding:26px 16px 40px}
+.eyebrow{margin:0;font-family:var(--mono);font-size:11px;letter-spacing:2.4px;color:var(--em);font-weight:700}
+h1{font-family:var(--display);font-size:30px;line-height:1.2;margin:6px 0 6px;letter-spacing:-.2px}
+.meta{margin:0 0 20px;font-size:12.5px;color:var(--ink-3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(13,39,64,.04),0 10px 24px rgba(13,39,64,.05)}
+h2{font-size:18px;margin:0 0 10px;letter-spacing:-.2px}
+h3{font-size:14.5px;margin:16px 0 6px}
+.card p{margin:0 0 10px;font-size:14.2px;color:var(--ink-2)}
+.card p:last-child{margin-bottom:0}
+.card ul,.card ol{margin:0 0 10px;padding-left:20px;font-size:14.2px;color:var(--ink-2)}
+.card li{margin:4px 0}
+.card b{color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:4px 0 2px}
+.tbl th,.tbl td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:12px;color:var(--ink-3);font-weight:600}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{white-space:nowrap;font-weight:600;color:var(--ink)}
+.mail{display:inline-block;font-family:var(--mono);font-size:14px;background:var(--em-soft);color:var(--em);border-radius:8px;padding:3px 8px;text-decoration:none;font-weight:600}
+footer{max-width:720px;margin:0 auto;padding:0 16px 46px;font-size:12px;color:var(--ink-3);line-height:1.7}
+footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line);margin-right:10px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./"><span class="mark">₩</span> 머니 툴박스</a>
+    <nav aria-label="사이트 메뉴">
+      <a href="./">계산기</a>
+      <a href="about.html" aria-current="page">소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">이용약관</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <p class="eyebrow">ABOUT</p>
+  <h1>머니 툴박스 소개</h1>
+  <p class="meta">개인 운영 · 최종 수정 2026년 12월 13일</p>
+
+  <section class="card">
+    <h2>무엇을 하는 곳인가</h2>
+    <p>머니 툴박스는 <b>생활에서 바로 마주치는 돈 계산</b>을 한 화면에서 끝내는 무료 도구 사이트입니다. 공모주 청약 일정과 증거금, 배당 세후 실수령액과 배당락 매수 데드라인, 주말부부 월세 세액공제, 고향사랑기부금 환급, 기프티콘 잔액 환불, 퇴직금 세후 실수령액, 대출 상환 방식별 이자, 예·적금 세후 만기 수령액까지 여덟 가지 계산기를 제공합니다.</p>
+    <p>검색으로 찾은 블로그 글에는 숫자가 흩어져 있고, 금융사 앱에는 자기 상품 계산기만 있습니다. 이 사이트는 <b>같은 조건을 여러 방식으로 나란히 놓고 비교</b>하는 데 목적을 두었습니다. 일반계좌와 ISA, 원리금균등과 원금균등, 일반과세와 비과세 종합저축처럼 선택에 따라 결과가 갈리는 지점을 한 화면에서 보여 줍니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>제공하는 계산기</h2>
+    <table class="tbl">
+      <thead><tr><th>도구</th><th>계산하는 것</th></tr></thead>
+      <tbody>
+        <tr><td>공모주</td><td>청약 일정(D-Day), 필요 증거금, 균등·비례 배정 기대 수량, 상장 차익 기대값</td></tr>
+        <tr><td>배당</td><td>세전 배당금, 일반계좌 15.4% 원천징수 후 실수령액, ISA 비과세·9.9% 분리과세 비교, 금융소득 2,000만 원 초과 경고, 배당락일·마지막 매수일</td></tr>
+        <tr><td>세금</td><td>월세 세액공제(17%·15%, 합산 1,000만 원 한도), 고향사랑기부금 세액공제와 답례품 30%</td></tr>
+        <tr><td>환불</td><td>기프티콘·신유형 상품권 잔액 환불액(7일 전액, 60%·80% 기준, 경과 후 90%·95%)</td></tr>
+        <tr><td>금융</td><td>퇴직금 세전·세후 실수령액(근속연수공제·환산급여공제), 대출 3가지 상환 방식 비교, 예·적금 세후 만기 수령액</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>데이터는 어디서 오나</h2>
+    <p>공모주 일정은 <b>38커뮤니케이션 공모일정, 금융감독원 전자공시시스템(DART) 증권신고서, 각 증권사 청약 공지</b>를 대조해 정리합니다. 일정은 청약 시작일·마감일·상장일을 기준으로 하고, 철회·연기된 종목은 별도 표시합니다.</p>
+    <p>세금·환불 계산 기준은 다음 공식 자료를 따릅니다.</p>
+    <ul>
+      <li>국세청(nts.go.kr) — 종합소득 기본세율, 퇴직소득세 계산 구조, 원천징수세율</li>
+      <li>국가법령정보센터(law.go.kr) — 소득세법, 조세특례제한법, 근로자퇴직급여 보장법, 고향사랑 기부금에 관한 법률</li>
+      <li>공정거래위원회 — 신유형 상품권 표준약관</li>
+      <li>금융투자협회 — 증권 인수업무 등에 관한 규정(공모주 균등배정)</li>
+    </ul>
+    <p>계산에 쓰인 기준연도와 숫자는 각 계산기 카드 아래 ‘계산 기준’과 ‘출처’ 항목에 함께 적어 두었습니다. 법령이나 금리가 바뀌면 그 문구부터 고칩니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>어떻게 운영하나</h2>
+    <p>이 사이트는 <b>개인이 직접 만들고 운영</b>합니다. 서버에서 무언가를 처리하는 구조가 아니라, 계산은 모두 이용자의 브라우저 안에서 자바스크립트로 실행됩니다. 입력한 금액은 어디에도 전송되거나 저장되지 않습니다.</p>
+    <p>공모주 일정은 하루 한 번 갱신하며, 화면 위쪽의 ‘데이터 기준’ 날짜가 마지막 갱신일입니다. 갱신이 늦어지면 화면에 안내가 뜹니다. 사이트 운영 비용은 <b>Google AdSense 광고</b>로 충당하고 있으며, 광고는 계산 결과나 버튼을 가리지 않는 위치에만 배치합니다.</p>
+    <p>잘못된 숫자, 바뀐 제도, 추가하고 싶은 계산기가 있으면 알려 주세요. 확인해서 고치고, 고친 내용과 근거를 사이트에 반영합니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>문의</h2>
+    <p>사이트 내용·오류 제보·광고·제휴 문의는 아래 메일로 받습니다. 보통 1~2일 안에 답장합니다.</p>
+    <p><a class="mail" href="mailto:rargg1223@gmail.com">rargg1223@gmail.com</a></p>
+    <p>계산 결과에 대한 세무·투자 상담은 제공하지 않습니다. 개별 상황의 최종 판단은 세무사, 금융기관, 국세청 상담(126) 등 전문 창구에서 확인하세요.</p>
+  </section>
+</main>
+
+<footer>
+  <a href="./">계산기</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a>
+  <p>머니 툴박스 · 계산 결과는 참고용이며 투자·세무 판단의 최종 책임은 이용자에게 있습니다.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# 머니 툴박스 · 생활 금융 계산기
+# https://harvestlabb.github.io/
+Sitemap: https://harvestlabb.github.io/sitemap.xml

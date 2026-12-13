@@ -4,8 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d2740">
-<meta name="description" content="공모주 청약 일정, 배당 세후 실수령액, 주말부부 월세 세액공제, 고향사랑기부금, 기프티콘 잔액 환불까지 한 화면에서 계산하는 생활 금융 도구함.">
-<title>머니 툴박스</title>
+<meta name="description" content="공모주 청약 일정, 배당 세후 실수령액, 주말부부 월세 세액공제, 고향사랑기부금, 기프티콘 잔액 환불, 퇴직금 세후 수령액, 대출 이자 비교, 예적금 세후 만기 수령액까지 한 화면에서 계산하는 무료 생활 금융 도구함.">
+<title>머니 툴박스 · 생활 금융 계산기 (공모주·배당·세금·퇴직금·대출)</title>
+<link rel="canonical" href="https://harvestlabb.github.io/">
+<meta property="og:title" content="머니 툴박스 · 생활 금융 계산기">
+<meta property="og:description" content="공모주 증거금부터 배당 세후 실수령, 월세 세액공제, 퇴직금·대출·예적금까지 오늘 숫자로 바로 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://harvestlabb.github.io/">
+<meta property="og:locale" content="ko_KR">
+<meta name="robots" content="index,follow">
 <style>
 :root{
   --bg:#f3f5f7; --bg-2:#eef1f4; --card:#ffffff; --card-2:#fbfcfd;
@@ -264,6 +271,25 @@ main{max-width:760px;margin:0 auto;padding:0 14px 28px}
 .tbl tr:last-child td{border-bottom:0}
 .tbl td.pos{color:var(--em);font-weight:600}
 
+/* ---------- guide / accordion ---------- */
+.guide{margin-bottom:14px}
+.guide details{border-top:1px solid var(--line-2)}
+.guide details:first-of-type{border-top:0}
+.guide summary{display:flex;align-items:center;gap:8px;padding:12px 2px;font-size:13.6px;font-weight:600;line-height:1.45;color:var(--ink);cursor:pointer;list-style:none}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::after{content:"+";margin-left:auto;flex:0 0 auto;font-family:var(--mono);font-size:15px;color:var(--ink-3);font-weight:600}
+.guide details[open] summary::after{content:"–"}
+.guide .dbody{padding:2px 2px 15px;font-size:12.8px;line-height:1.72;color:var(--ink-2)}
+.guide .dbody p{margin:0 0 9px}
+.guide .dbody p:last-child{margin-bottom:0}
+.guide .dbody ol,.guide .dbody ul{margin:0 0 9px;padding-left:19px}
+.guide .dbody li{margin:4px 0}
+.guide .dbody b{color:var(--ink);font-weight:600}
+.guide .srcline{margin:12px 0 0;padding-top:11px;border-top:1px dashed var(--line);font-size:11.4px;line-height:1.6;color:var(--ink-3)}
+.guide .srcline b{color:var(--ink-2)}
+.tbl td.sm{font-size:11.6px}
+.tbl td.lbl{font-family:var(--sans);font-weight:600;letter-spacing:0;color:var(--ink-2)}
+
 /* ---------- tab bar ---------- */
 .tabbar{
   position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;
@@ -283,6 +309,9 @@ main{max-width:760px;margin:0 auto;padding:0 14px 28px}
 
 footer{max-width:760px;margin:0 auto;padding:6px 16px 22px;font-size:10.8px;color:var(--ink-3);line-height:1.6}
 footer b{color:var(--ink-2)}
+.flinks{display:inline-block;margin-top:6px}
+.flinks a{color:var(--ink-2);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
+.flinks a:hover{color:var(--em);border-bottom-color:var(--em)}
 @media (min-width:980px){
   body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
   .tabbar{
@@ -301,7 +330,7 @@ footer b{color:var(--ink-2)}
       <h1>머니 툴박스</h1>
       <div class="mono">MONEY&nbsp;TOOLBOX</div>
     </div>
-    <p class="tagline">공모주 일정부터 배당 세금, 주말부부 월세 공제, 기프티콘 환불까지 — 오늘 숫자로 바로 계산하는 생활 금융 도구함.</p>
+    <p class="tagline">공모주 일정부터 배당 세금, 주말부부 월세 공제, 기프티콘 환불, 퇴직금·대출·예적금까지 — 오늘 숫자로 바로 계산하는 생활 금융 도구함.</p>
     <div class="hero-meta">
       <span>데이터 기준 <b id="updDate">2026.12.13</b></span>
       <span>종목 <b id="updCount">7</b>건</span>
@@ -393,6 +422,42 @@ footer b{color:var(--ink-2)}
       <p class="note"><b>읽는 법</b> · 비례배정 = 내 청약주수 ÷ 경쟁률. 경쟁률이 높을수록 균등배정만으로 승부해야 합니다. 실제 배정은 증권사 배정 방식과 균등·비례 물량 비율에 따라 달라지므로 참고용 추정입니다.</p>
     </div>
     </div>
+    </div>
+
+    <div class="card guide">
+      <div class="card-h">
+        <h3>공모주 청약 가이드 &amp; FAQ</h3>
+        <span class="hint">펼쳐서 보기</span>
+      </div>
+      <details open>
+        <summary>사용 가이드 — 위에서부터 이렇게 보면 됩니다</summary>
+        <div class="dbody">
+          <ol>
+            <li><b>일정 확인</b> — 위쪽 레일은 오늘부터 7일간의 청약·상장 일정입니다. 날짜를 누르면 그날 일정만 걸러지고, 카드를 누르면 공모가가 아래 시뮬레이터에 자동으로 들어갑니다.</li>
+            <li><b>증거금 계산</b> — 필요 증거금 = 공모가 × 청약 주수 × 증거금률입니다. 일반 공모주는 50%, 스팩이나 일부 종목은 100%를 넣어야 합니다.</li>
+            <li><b>배정 기대치</b> — 균등배정은 일반청약자 몫의 절반을 청약자 수로 나눠 주는 방식이라 최소 수량만 넣어도 추첨 대상이 됩니다. 비례배정은 내 청약 주수를 경쟁률로 나눈 만큼입니다. 두 값을 더한 것이 ‘총 배정 기대’입니다.</li>
+            <li><b>수익 계산</b> — 총 배정 기대 × 공모가 × 상장 첫날 기대 수익률로 차익을 구하고, 그것을 증거금으로 나눠 ‘증거금 대비 수익률’을 봅니다. 증거금은 청약 마감 뒤 돌려받으므로, 실제로는 며칠간 묶이는 돈 대비 수익률로 읽어야 합니다.</li>
+          </ol>
+          <p>일정은 공모 철회·연기가 확인되면 카드에 <b>철회·연기</b>로 표시하고, 화면 맨 위의 ‘데이터 기준’ 날짜가 마지막 대조 시점입니다. 며칠 지나면 화면에 갱신 필요 안내가 뜨니, 그때는 증권사 공지를 직접 확인하세요.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Q. 최소 몇 주를 청약해야 하나요?</summary>
+        <div class="dbody"><p>종목별로 최소 청약 주수가 정해져 있고 보통 10주입니다. 카드의 안내 문구와 증권사 청약 화면에 표시되며, 최소 수량만 넣어도 균등배정 추첨 대상이 됩니다. 최소 수량보다 적게 넣으면 청약 자체가 되지 않습니다.</p></div>
+      </details>
+      <details>
+        <summary>Q. 경쟁률이 1,000:1이면 1주도 못 받나요?</summary>
+        <div class="dbody"><p>비례배정만 보면 10주 청약 ÷ 1,000 = 0.01주라 사실상 0입니다. 다만 균등배정이 따로 있어 추첨으로 1주를 받을 수 있습니다. 경쟁률이 높을 때는 ‘균등배정 1주’를 노리는 청약이 된다고 보면 됩니다. 실제 배정은 증권사별 균등·비례 물량 비율에 따라 달라집니다.</p></div>
+      </details>
+      <details>
+        <summary>Q. 증거금 50%와 100%는 무엇이 다른가요?</summary>
+        <div class="dbody"><p>100%는 청약 금액 전액을 예수금으로 넣어야 하는 방식으로, 스팩이나 수요예측이 부진했던 종목 등에 적용됩니다. 50%는 절반만 넣습니다. 배정되지 않은 금액은 청약 마감 다음 영업일에 환불되며, 증권사별로 환불 시각이 다릅니다.</p></div>
+      </details>
+      <details>
+        <summary>Q. 상장 첫날 바로 팔아야 하나요?</summary>
+        <div class="dbody"><p>정해진 정답은 없습니다. 상장일부터 매도할 수 있고 첫날 가격 변동이 가장 큽니다. 기관 보호예수 물량이 풀리는 일정과 유통 가능 물량을 함께 확인하고, 공모가 대비 시초가가 어느 수준에서 형성됐는지를 보고 판단하세요.</p></div>
+      </details>
+      <p class="srcline"><b>출처</b> · 금융감독원 전자공시시스템(DART) 증권신고서 · 38커뮤니케이션 공모일정 · 금융투자협회 「증권 인수업무 등에 관한 규정」(균등배정) · 각 증권사 청약 공지</p>
     </div>
   </section>
 
@@ -497,6 +562,42 @@ footer b{color:var(--ink-2)}
     </div>
     </div>
     </div>
+
+    <div class="card guide">
+      <div class="card-h">
+        <h3>배당 세금 가이드 &amp; FAQ</h3>
+        <span class="hint">펼쳐서 보기</span>
+      </div>
+      <details open>
+        <summary>사용 가이드 — 세후 얼마 들어오는지 보는 법</summary>
+        <div class="dbody">
+          <ol>
+            <li><b>세전 배당금</b> — 주당 배당금 × 보유 주수입니다. 배당수익률은 이 금액을 매수 평단가 기준 투자금으로 나눈 값(세전)입니다.</li>
+            <li><b>일반계좌</b> — 배당소득세 14%에 지방소득세 1.4%를 더해 <b>15.4%</b>가 원천징수됩니다. 100만 원 배당이면 84만 6,000원이 들어옵니다.</li>
+            <li><b>ISA</b> — 계좌 전체 순이익에서 비과세 한도(일반형 200만·서민형 400만 원)를 넘는 금액에만 9.9%가 붙습니다. 의무가입 3년, 연 납입한도 2,000만 원입니다.</li>
+            <li><b>종합과세 경고</b> — 이자와 배당을 합쳐 연 2,000만 원을 넘으면 다음 해 종합과세로 정산됩니다. ‘올해 다른 금융소득’에 이자를 넣어 두면 넘는 순간 경고가 뜨고, 초과 금액과 건보료 영향을 함께 보여 줍니다.</li>
+            <li><b>배당락 데드라인</b> — 배당기준일을 넣으면 마지막 매수일과 배당락일이 나옵니다. 한국은 결제 T+2라 배당기준일 2영업일 전까지 매수해야 주주명부에 이름이 올라갑니다.</li>
+          </ol>
+        </div>
+      </details>
+      <details>
+        <summary>Q. 배당락일에 사면 배당을 못 받나요?</summary>
+        <div class="dbody"><p>배당락일에는 배당받을 권리가 빠진 상태로 거래되므로 그날 매수하면 이번 배당은 받지 못합니다. 대신 주가가 배당금만큼 조정되어 시작하므로 ‘싸게 산다’는 뜻은 아닙니다. 배당을 받으려면 표시된 마지막 매수일까지 매수해야 합니다.</p></div>
+      </details>
+      <details>
+        <summary>Q. ISA 200만 원과 400만 원은 무엇이 다른가요?</summary>
+        <div class="dbody"><p>일반형은 비과세 200만 원, 서민형은 400만 원입니다. 서민형은 총급여 5,000만 원 이하(종합소득 3,800만 원 이하) 등 요건을 채워야 하고, 한도를 넘는 수익에는 9.9%가 분리과세됩니다. 두 한도 모두 계좌 전체 순이익 기준이라 이자·펀드 수익과 합쳐 계산됩니다.</p></div>
+      </details>
+      <details>
+        <summary>Q. 배당소득이 2,000만 원을 넘으면 어떻게 되나요?</summary>
+        <div class="dbody"><p>초과분이 다른 소득과 합쳐져 6.6~45% 종합과세로 정산됩니다. 이미 떼간 15.4%는 기납부세액으로 빼 주므로 이중 과세는 아닙니다. 직장가입자는 보수외소득 2,000만 원 초과분에 소득월액보험료가 붙고, 피부양자·지역가입자는 자격이 흔들릴 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>Q. 미국 배당도 이 계산기로 보면 되나요?</summary>
+        <div class="dbody"><p>미국 주식은 미국에서 15%를 먼저 원천징수하고 국내에서 정산하는 구조라, 이 계산기의 15.4%와 숫자가 맞지 않습니다. 이 사이트에서는 배당락·마지막 매수일 계산에만 미국 시장(결제 T+1)을 반영합니다. 세후 금액은 증권사 배당 지급 내역으로 확인하세요.</p></div>
+      </details>
+      <p class="srcline"><b>출처</b> · 소득세법 제16조(이자·배당소득)·제129조(원천징수세율 14%) · 지방소득세법(소득분 10%) · 조세특례제한법 제91조의18(개인종합자산관리계좌) · 국세청 금융소득 종합과세 안내 · 한국예탁결제원 배당 일정</p>
+    </div>
   </section>
 
   <!-- ============ 03 세금 ============ -->
@@ -590,6 +691,41 @@ footer b{color:var(--ink-2)}
     </div>
     </div>
     </div>
+
+    <div class="card guide">
+      <div class="card-h">
+        <h3>연말정산 가이드 &amp; FAQ</h3>
+        <span class="hint">펼쳐서 보기</span>
+      </div>
+      <details open>
+        <summary>사용 가이드 — 월세 공제와 고향사랑기부금</summary>
+        <div class="dbody">
+          <ol>
+            <li><b>월세 세액공제</b> — 총급여와 월세, 납입 개월을 넣으면 연간 월세액과 공제 예상액이 나옵니다. 총급여 5,500만 원 이하면 17%, 5,500만 원 초과~8,000만 원 이하면 15%입니다.</li>
+            <li><b>요건 체크</b> — 아래 체크 항목은 공제 요건입니다. 하나라도 빠지면 공제액이 0이 되므로 실제 계약·전입 상태와 맞춰 보세요. 필요 서류는 주민등록등본, 임대차계약서 사본, 계좌이체 내역입니다.</li>
+            <li><b>부부 합산</b> — 배우자가 다른 지역에서 따로 공제받는 경우 그 금액을 넣으면 남은 한도(합산 연 1,000만 원)로 계산합니다.</li>
+            <li><b>고향사랑기부금</b> — 10만 원까지 100%, 10만 원 초과~20만 원 44%, 20만 원 초과 16.5%(특별재난지역 33%)가 세액공제되고, 답례품 포인트 30%가 따로 붙습니다. ‘내 실질 부담’은 기부액에서 세액공제를 뺀 금액입니다.</li>
+          </ol>
+        </div>
+      </details>
+      <details>
+        <summary>Q. 주말부부인데 부부가 각각 공제받을 수 있나요?</summary>
+        <div class="dbody"><p>세대주와 다른 시·군·구에 사는 배우자도 무주택 등 요건을 갖추면 각자 공제받을 수 있습니다. 다만 두 사람이 공제받는 월세를 합쳐 연 1,000만 원이 한도이고, 한도를 넘으면 공제 대상 금액이 줄어듭니다. 각자 주민등록이 따로 있어야 하고, 계약과 납부가 본인 명의여야 합니다.</p></div>
+      </details>
+      <details>
+        <summary>Q. 월세를 현금으로 냈는데 공제되나요?</summary>
+        <div class="dbody"><p>본인 명의 계좌 이체나 현금영수증 같은 지출 증빙이 필요합니다. 현금으로 주고 증빙을 남기지 않았다면 공제받기 어렵습니다. 계좌이체로 바꾸고 이체 메모에 ‘월세’를 남겨 두면 나중에 증빙으로 쓰기 좋습니다.</p></div>
+      </details>
+      <details>
+        <summary>Q. 고향사랑 10만 원이 왜 전액 공제되나요?</summary>
+        <div class="dbody"><p>10만 원 이하 기부금에 100% 세액공제를 적용하는 특례가 있기 때문입니다. 여기에 답례품 30%까지 더해져 10만 원을 내면 실질 부담이 3만 원 수준이 됩니다. 다만 세액공제는 내야 할 세금에서 빼는 방식이라, 결정세액이 0원이면 환급되지 않고 혜택은 답례품뿐입니다.</p></div>
+      </details>
+      <details>
+        <summary>Q. 답례품은 현금으로 받나요?</summary>
+        <div class="dbody"><p>지자체 포인트로 받습니다. 기부액의 30% 한도이고 유효기간은 5년이며, 해당 지자체 안에서만 쓸 수 있습니다. 현금으로 돌려받는 것이 아니므로 ‘기부금 환급’이 아니라 ‘포인트 혜택’으로 보는 것이 정확합니다.</p></div>
+      </details>
+      <p class="srcline"><b>출처</b> · 조세특례제한법 제95조의2(월세액 세액공제) · 소득세법 제59조의4(세액공제) · 「고향사랑 기부금에 관한 법률」 및 시행령 · 국세청 연말정산 미리보기·고향사랑기부금 안내</p>
+    </div>
   </section>
 
   <!-- ============ 04 환불 ============ -->
@@ -657,6 +793,231 @@ footer b{color:var(--ink-2)}
       <b>[ AdSense 320×100 배너 영역 ]</b>
       <span>광고 승인 후 이 자리에 삽입됩니다</span>
     </div>
+
+    <div class="card guide">
+      <div class="card-h">
+        <h3>기프티콘 환불 가이드 &amp; FAQ</h3>
+        <span class="hint">펼쳐서 보기</span>
+      </div>
+      <details open>
+        <summary>사용 가이드 — 신유형 상품권 표준약관 기준</summary>
+        <div class="dbody">
+          <ol>
+            <li><b>입력</b> — 액면가와 실제 결제 금액, 사용 금액, 구매일을 넣습니다. 둘을 다르게 넣는 이유는 할인 구매분의 환불 기준이 ‘실제 결제액’이기 때문입니다.</li>
+            <li><b>7일 이내</b> — 구매일부터 7일 안에는 이유를 묻지 않고 결제액 전액을 돌려받습니다(청약철회). 사용한 금액까지 포함해 전액입니다.</li>
+            <li><b>유효기간 안</b> — 액면가의 60%(1만 원 이하 상품권은 80%) 이상을 써야 잔액을 환불받습니다. 막대 그래프의 기준선을 넘었는지 보면 됩니다.</li>
+            <li><b>유효기간 경과</b> — 5년 안에는 청구할 수 있고, 5만 원 이하 90%·5만 원 초과 95%가 현금으로 돌아옵니다. 현금 대신 포인트로 받으면 100%입니다.</li>
+            <li><b>소멸</b> — 구매(충전)일부터 5년이 지나면 상사채권 소멸시효로 환불을 요구할 수 없습니다.</li>
+          </ol>
+        </div>
+      </details>
+      <details>
+        <summary>Q. 60%를 못 채웠으면 아무것도 못 받나요?</summary>
+        <div class="dbody"><p>유효기간 안에는 잔액 환불이 되지 않습니다. 다만 유효기간이 지나면 5년 안에 90~95%를 청구할 수 있으니, 남은 금액이 크고 당장 쓸 일이 없다면 유효기간 경과 후 청구가 오히려 유리할 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>Q. 포인트로 받으면 손해인가요?</summary>
+        <div class="dbody"><p>금액은 100%로 같지만 현금이 아니라서 사용처가 발행사·제휴 브랜드로 한정되고, 유효기간이 붙는 경우가 많습니다. 현금이 급하면 낮은 비율의 현금 환불을 택하게 되는 구조입니다.</p></div>
+      </details>
+      <details>
+        <summary>Q. 액면가 3만 원권을 2만 7천 원에 샀으면 얼마 받나요?</summary>
+        <div class="dbody"><p>실제 결제액 기준입니다. 2만 7,000원에서 사용한 만큼을 뺀 금액이 환불 기준이 되고, 여기에 60%·90% 같은 비율이 적용됩니다. 액면가로 계산하면 실제보다 많이 받는다고 착각하기 쉬운 부분입니다.</p></div>
+      </details>
+      <details>
+        <summary>Q. 어디에 요구하면 되나요?</summary>
+        <div class="dbody"><p>발행사 고객센터에 청구하는 것이 원칙입니다. 거절당하면 한국소비자원(1372)에 상담하고 분쟁조정을 신청할 수 있습니다. 구매 내역·사용 내역 캡처를 함께 보관하세요.</p></div>
+      </details>
+      <p class="srcline"><b>출처</b> · 공정거래위원회 「신유형 상품권 표준약관」 · 「소비자기본법」 · 상법 제64조(상사 소멸시효 5년) · 한국소비자원 소비자상담</p>
+    </div>
+  </section>
+
+  <!-- ============ 05 금융 ============ -->
+  <section class="panel" id="panel-fin" role="tabpanel" aria-label="퇴직금·대출·예적금 계산기">
+    <div class="sec-head">
+      <span class="num">05</span>
+      <div>
+        <h2>퇴직금·대출·예적금</h2>
+        <p class="sub">세후 실수령 · 상환 방식 비교 · 이자 과세</p>
+      </div>
+    </div>
+
+    <div class="cols">
+    <div>
+    <div class="card">
+      <div class="card-h">
+        <h3>퇴직금 세후 실수령</h3>
+        <span class="hint">근속연수공제 반영</span>
+      </div>
+      <p class="lead">입사일·퇴사일과 급여를 넣으면 세전 퇴직금과 예상 세후 실수령액을 계산합니다.</p>
+      <div class="fields two">
+        <label class="field">
+          <span class="flabel">입사일</span>
+          <span class="inp sel"><input type="date" id="svInDate" aria-label="입사일" style="font-family:var(--mono);font-size:15.5px;font-weight:600;border:0;outline:none;background:none;width:100%"></span>
+        </label>
+        <label class="field">
+          <span class="flabel">퇴사일</span>
+          <span class="inp sel"><input type="date" id="svOutDate" aria-label="퇴사일" style="font-family:var(--mono);font-size:15.5px;font-weight:600;border:0;outline:none;background:none;width:100%"></span>
+        </label>
+      </div>
+      <div class="seg" id="svMode" style="margin-top:10px">
+        <button class="on" data-mode="monthly">최근 3개월 월급</button>
+        <button data-mode="daily">1일 평균임금</button>
+      </div>
+      <div class="fields two" style="margin-top:10px">
+        <label class="field" id="svMonthlyWrap">
+          <span class="flabel">월급 (세전)</span>
+          <span class="inp"><input id="svMonthly" inputmode="numeric" value="3500000" aria-label="월급"><i>원</i></span>
+        </label>
+        <label class="field hidden" id="svDailyWrap">
+          <span class="flabel">1일 평균임금</span>
+          <span class="inp"><input id="svDaily" inputmode="numeric" value="115000" aria-label="1일 평균임금"><i>원</i></span>
+        </label>
+      </div>
+
+      <div class="out">
+        <div class="lab">예상 세후 실수령액</div>
+        <div class="big" id="svNet">0<em>원</em></div>
+        <div class="orow"><span>세전 퇴직금</span><b id="svGross">0원</b></div>
+        <div class="orow dim"><span>근속연수 <span style="color:#8aa7bd">/ 1일 평균임금</span></span><b id="svTenure">-</b></div>
+        <div class="orow"><span>근속연수공제</span><b id="svDeduct">0원</b></div>
+        <div class="orow dim"><span>환산급여</span><b id="svConv">0원</b></div>
+        <div class="orow dim"><span>환산급여공제</span><b id="svConvDeduct">0원</b></div>
+        <div class="orow dim"><span>과세표준</span><b id="svBase">0원</b></div>
+        <div class="orow hl"><span>퇴직소득세 + 지방소득세</span><b id="svTax">0원</b></div>
+        <div class="orow dim"><span>퇴직금 대비 실효세율</span><b id="svEff">0%</b></div>
+      </div>
+      <div class="warn hidden" id="svWarn">
+        <b>재직 1년 미만</b>
+        <span id="svWarnBody"></span>
+      </div>
+      <p class="note"><b>계산 기준</b> · 퇴직금 = 1일 평균임금 × 30 × 재직일수 ÷ 365. 월급으로 계산할 때는 최근 3개월 급여를 91일로 나눈 값을 씁니다(실제 89~92일). 세금은 근속연수공제 → 환산급여 → 환산급여공제 → 기본세율(6~45%) → 12로 나눠 근속연수 곱하기, 순서로 계산하고 지방소득세 10%를 더합니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <h3>대출 이자 비교</h3>
+        <span class="hint">3가지 상환 방식</span>
+      </div>
+      <p class="lead">같은 조건에서 원리금균등·원금균등·만기일시의 월 상환액과 총이자를 나란히 놓고 봅니다.</p>
+      <div class="fields two">
+        <label class="field">
+          <span class="flabel">대출 원금</span>
+          <span class="inp"><input id="lnPrincipal" inputmode="numeric" value="30000000" aria-label="대출 원금"><i>원</i></span>
+        </label>
+        <label class="field">
+          <span class="flabel">연이자율</span>
+          <span class="inp"><input id="lnRate" inputmode="decimal" value="5" aria-label="연이자율"><i>%</i></span>
+        </label>
+        <label class="field">
+          <span class="flabel">기간</span>
+          <span class="inp"><input id="lnMonths" inputmode="numeric" value="60" aria-label="기간 개월"><i>개월</i></span>
+        </label>
+      </div>
+
+      <div class="out">
+        <div class="lab">원리금균등 월 상환액</div>
+        <div class="big" id="lnMonthly">0<em>원</em></div>
+        <div class="orow"><span>총 상환액</span><b id="lnTotal">0원</b></div>
+        <div class="orow hl"><span>총 이자</span><b id="lnInterest">0원</b></div>
+        <div class="orow dim"><span>원금균등 상환액 <span style="color:#8aa7bd">(첫 달)</span></span><b id="lnPrFirst">-</b></div>
+        <div class="orow dim"><span>원금균등 상환액 <span style="color:#8aa7bd">(끝 달)</span></span><b id="lnPrLast">-</b></div>
+        <div class="orow dim"><span>만기일시 매달 이자</span><b id="lnBl">-</b></div>
+        <div class="orow dim"><span>원금균등으로 아끼는 이자</span><b id="lnSave">-</b></div>
+      </div>
+
+      <table class="tbl">
+        <thead><tr><th>방식</th><th>월 상환액</th><th>총 이자</th><th>총 상환액</th></tr></thead>
+        <tbody id="lnTableBody"></tbody>
+      </table>
+      <p class="note"><b>읽는 법</b> · 단위는 원입니다. 원리금균등은 매달 같은 금액을 내고, 원금균등은 원금을 똑같이 나눠 이자를 남은 원금에만 붙입니다(표의 원금균등 월 상환액은 첫 달 금액). 만기일시는 이자만 내다 만기에 원금을 한 번에 갚는 방식으로 총이자가 가장 많습니다. 우대금리·중도상환수수료·변동금리는 반영하지 않았습니다.</p>
+    </div>
+    </div>
+    <div>
+
+    <div class="ad">
+      <b>[ AdSense 320×100 배너 영역 ]</b>
+      <span>광고 승인 후 이 자리에 삽입됩니다</span>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <h3>예적금 세후 만기</h3>
+        <span class="hint">일반과세 vs 비과세</span>
+      </div>
+      <p class="lead">같은 조건이라면 이자소득세 15.4%를 떼고 받는 금액과 비과세 종합저축으로 받는 금액의 차이를 보여 줍니다.</p>
+      <div class="seg" id="sgMode">
+        <button class="on" data-mode="deposit">예금 (거치식)</button>
+        <button data-mode="save">적금 (적립식)</button>
+      </div>
+      <div class="fields two" style="margin-top:10px">
+        <label class="field">
+          <span class="flabel" id="sgAmountLab">예치 원금</span>
+          <span class="inp"><input id="sgAmount" inputmode="numeric" value="10000000" aria-label="예치 원금"><i>원</i></span>
+        </label>
+        <label class="field">
+          <span class="flabel">연이율</span>
+          <span class="inp"><input id="sgRate" inputmode="decimal" value="3.5" aria-label="연이율"><i>%</i></span>
+        </label>
+        <label class="field">
+          <span class="flabel">기간</span>
+          <span class="inp"><input id="sgMonths" inputmode="numeric" value="12" aria-label="기간 개월"><i>개월</i></span>
+        </label>
+      </div>
+
+      <div class="out">
+        <div class="lab">세후 만기 수령액 (일반과세 15.4%)</div>
+        <div class="big" id="sgNet">0<em>원</em></div>
+        <div class="orow"><span>원금 합계</span><b id="sgBase">0원</b></div>
+        <div class="orow"><span>세전 이자</span><b id="sgInt">0원</b></div>
+        <div class="orow dim"><span>이자소득세 (15.4%)</span><b id="sgTax">0원</b></div>
+        <div class="orow hl"><span>비과세 종합저축 수령액</span><b id="sgExempt">0원</b></div>
+        <div class="orow dim"><span>비과세로 아끼는 세금</span><b id="sgSave">0원</b></div>
+      </div>
+
+      <div class="warn hidden" id="sgWarn">
+        <b>비과세 한도 초과</b>
+        <span id="sgWarnBody"></span>
+      </div>
+      <p class="note"><b>계산 기준</b> · 단리 기준입니다. 예금 이자 = 원금 × 연이율 × 개월 ÷ 12, 적금 이자 = 월 납입액 × (연이율÷12) × n(n+1)÷2. 이자소득세는 소득세 14% + 지방소득세 1.4% = 15.4%이고, 비과세 종합저축은 1인 5,000만 원 한도 안에서 이자 전액이 비과세입니다. 월복리·우대금리·변동금리는 별도입니다.</p>
+    </div>
+    </div>
+    </div>
+
+    <div class="card guide">
+      <div class="card-h">
+        <h3>퇴직금·대출·예적금 가이드 &amp; FAQ</h3>
+        <span class="hint">펼쳐서 보기</span>
+      </div>
+      <details open>
+        <summary>사용 가이드 — 세 계산기 한 번에 이해하기</summary>
+        <div class="dbody">
+          <ol>
+            <li><b>퇴직금</b> — 퇴직금 = 1일 평균임금 × 30 × 재직일수 ÷ 365입니다. 1일 평균임금은 퇴직 전 3개월 임금총액을 그 기간의 총일수로 나눈 값이고, 통상임금보다 적으면 통상임금을 씁니다.</li>
+            <li><b>퇴직소득세</b> — 근속연수공제(1년당 100만~300만 원)로 한 번, 환산급여공제로 또 한 번 과세표준을 줄입니다. 환산급여가 800만 원 이하이면 공제로 과세표준이 0이 되어 세금이 없습니다.</li>
+            <li><b>대출</b> — 원리금균등은 매달 같은 금액, 원금균등은 원금을 똑같이 나누고 이자를 남은 원금에, 만기일시는 이자만 내다 만기에 원금을 갚습니다. 같은 조건에서 총이자는 원금균등 &lt; 원리금균등 &lt; 만기일시 순입니다.</li>
+            <li><b>예적금</b> — 예금은 원금 전체가 전 기간 예치되고, 적금은 매달 넣은 돈의 예치기간이 1개월씩 다릅니다. 그래서 같은 금리·같은 총액이면 적금 이자가 예금의 절반 수준입니다.</li>
+          </ol>
+          <p>계산에 반영하지 않는 것: 상여·수당·미사용 연차수당, 임원 퇴직금 한도, 중간정산 이력, 퇴직연금(DC·IRP) 운용손익, 우대금리, 변동금리, 중도상환수수료, 월복리 상품.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Q. 퇴직금 세금이 생각보다 적게 나오는 이유는?</summary>
+        <div class="dbody"><p>퇴직소득세는 근속연수공제와 환산급여공제로 과세표준을 두 번 줄이고, 기본세율을 적용한 세액을 12로 나눠 근속연수를 곱하는 방식(연분연승)입니다. 받은 돈을 한 해 소득처럼 보고 세율을 매기지 않기 때문에 근속이 길수록 실효세율이 낮아집니다.</p></div>
+      </details>
+      <details>
+        <summary>Q. 원리금균등과 원금균등 중 무엇이 유리한가요?</summary>
+        <div class="dbody"><p>총이자는 원금균등이 적지만 초반 상환액이 커집니다. 매달 부담을 일정하게 가져가려면 원리금균등, 총이자를 줄이려면 원금균등입니다. 중도상환 계획이 있다면 남은 원금이 빨리 줄어드는 원금균등이 유리한 경우가 많습니다.</p></div>
+      </details>
+      <details>
+        <summary>Q. 적금 이자가 예금보다 적어 보이는 이유는?</summary>
+        <div class="dbody"><p>적금은 마지막에 넣은 돈의 예치기간이 1개월뿐이라 평균 예치기간이 절반 수준입니다. 12개월 적금의 총이자는 같은 금리·같은 총액을 예금에 넣었을 때의 절반 정도가 정상입니다.</p></div>
+      </details>
+      <details>
+        <summary>Q. 비과세 종합저축은 아무나 가입할 수 있나요?</summary>
+        <div class="dbody"><p>만 65세 이상, 장애인, 독립유공자·국가유공자, 5·18민주유공자, 북한이탈주민, 소년소녀가장 등 요건을 채워야 합니다. 1인 5,000만 원 한도이고 은행 창구에서 신청하며, 한도를 넘는 부분의 이자에는 15.4%가 과세됩니다.</p></div>
+      </details>
+      <p class="srcline"><b>출처</b> · 근로자퇴직급여 보장법 제8조(퇴직금) · 소득세법 제48조(퇴직소득공제)·제55조(세율) · 국세청 퇴직소득세 계산방법 · 은행 여신거래기본약관 · 소득세법 제16조·제129조 · 조세특례제한법 제88조의2(비과세 종합저축)</p>
+    </div>
   </section>
 
 </main>
@@ -666,11 +1027,13 @@ footer b{color:var(--ink-2)}
   <button class="tab" data-tab="div" role="tab" aria-selected="false"><u>💰</u><span>배당</span></button>
   <button class="tab" data-tab="tax" role="tab" aria-selected="false"><u>🏠</u><span>세금</span></button>
   <button class="tab" data-tab="refund" role="tab" aria-selected="false"><u>🧾</u><span>환불</span></button>
+  <button class="tab" data-tab="fin" role="tab" aria-selected="false"><u>🏦</u><span>금융</span></button>
 </nav>
 
 <footer>
   <b>머니 툴박스</b> · 계산 결과는 참고용이며 투자·세무 판단의 최종 책임은 이용자에게 있습니다.<br>
-  공모주 데이터 출처: 38커뮤니케이션 공모일정 · DART 공시 · 각 증권사 공지 (매일 갱신)
+  공모주 데이터 출처: 38커뮤니케이션 공모일정 · DART 공시 · 각 증권사 공지 (매일 갱신)<br>
+  <span class="flinks"><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="mailto:rargg1223@gmail.com">문의</a></span>
 </footer>
 
 <script>
@@ -848,7 +1211,102 @@ function refund(o){
   return res;
 }
 
-var Calc = { dividend: dividend, deadline: deadline, rent: rent, donation: donation, refund: refund, ipo: ipoView };
+/* --- 퇴직금 --- */
+function incomeTaxOn(base){
+  var t = [
+    [14000000, 0.06, 0],
+    [50000000, 0.15, 1260000],
+    [88000000, 0.24, 5760000],
+    [150000000, 0.35, 15440000],
+    [300000000, 0.38, 19940000],
+    [500000000, 0.40, 25940000],
+    [1000000000, 0.42, 35940000],
+    [Infinity, 0.45, 65940000]
+  ], i;
+  for (i = 0; i < t.length; i++){
+    if (base <= t[i][0]) return Math.max(0, base * t[i][1] - t[i][2]);
+  }
+  return 0;
+}
+function severance(o){
+  var days = Math.max(0, o.days || 0);
+  var avg = Math.max(0, o.avgDaily || 0);
+  var gross = avg * 30 * days / 365;
+  // 근속연수: 총근속월수 ÷ 12 (1월 미만은 1월, 1년 미만은 1년으로 봄)
+  var years = days > 0 ? Math.max(1, Math.ceil(days / 30.4375) / 12) : 0;
+  var deduct;
+  if (years > 20) deduct = 40000000 + (years - 20) * 3000000;
+  else if (years > 10) deduct = 15000000 + (years - 10) * 2500000;
+  else if (years > 5) deduct = 5000000 + (years - 5) * 2000000;
+  else deduct = years * 1000000;
+  var converted = years > 0 ? Math.max(0, gross - deduct) * 12 / years : 0;
+  var convDeduct;
+  if (converted <= 8000000) convDeduct = converted;
+  else if (converted <= 70000000) convDeduct = 8000000 + (converted - 8000000) * 0.6;
+  else if (converted <= 100000000) convDeduct = 45200000 + (converted - 70000000) * 0.55;
+  else if (converted <= 300000000) convDeduct = 61700000 + (converted - 100000000) * 0.45;
+  else convDeduct = 151700000 + (converted - 300000000) * 0.35;
+  var base = Math.max(0, converted - convDeduct);
+  var incomeTax = years > 0 ? incomeTaxOn(base) / 12 * years : 0;
+  var localTax = incomeTax * 0.1;
+  var totalTax = incomeTax + localTax;
+  return {
+    days: days, years: years, avgDaily: avg, gross: gross, deduct: deduct,
+    converted: converted, convDeduct: convDeduct, base: base,
+    incomeTax: incomeTax, localTax: localTax, totalTax: totalTax,
+    net: Math.max(0, gross - totalTax),
+    effRate: gross > 0 ? (totalTax / gross) * 100 : 0
+  };
+}
+
+/* --- 대출 상환 방식 비교 --- */
+function loan(o){
+  var P = Math.max(0, o.principal || 0);
+  var ratePct = Math.max(0, o.rate || 0);
+  var n = Math.max(1, Math.round(o.months || 1));
+  var i = ratePct / 100 / 12;
+  var eqMonthly = i > 0 ? P * i / (1 - Math.pow(1 + i, -n)) : P / n;
+  var eqTotal = eqMonthly * n;
+  var eqInt = eqTotal - P;
+  var prPay = P / n;
+  var prFirst = prPay + P * i;
+  var prLast = prPay + prPay * i;
+  var prInt = i * P * (n + 1) / 2;
+  var blMonthly = P * i;
+  var blInt = blMonthly * n;
+  return {
+    principal: P, rate: ratePct, months: n, monthlyRate: i,
+    eq: { monthly: eqMonthly, total: eqTotal, interest: eqInt },
+    pr: { first: prFirst, last: prLast, total: P + prInt, interest: prInt },
+    bl: { monthly: blMonthly, total: P + blInt, interest: blInt },
+    save: eqInt - prInt
+  };
+}
+
+/* --- 예적금 세후 --- */
+function savings(o){
+  var n = Math.max(1, Math.round(o.months || 1));
+  var ratePct = Math.max(0, o.rate || 0);
+  var r = ratePct / 100;
+  var amt = Math.max(0, o.amount || 0);
+  var principal, interest;
+  if (o.mode === 'save'){
+    principal = amt * n;
+    interest = amt * (r / 12) * n * (n + 1) / 2;
+  } else {
+    principal = amt;
+    interest = principal * r * n / 12;
+  }
+  var tax = interest * 0.154;
+  return {
+    months: n, rate: ratePct, principal: principal, interest: interest,
+    tax: tax, net: principal + interest - tax,
+    exempt: principal + interest, save: tax,
+    overLimit: principal > 50000000
+  };
+}
+
+var Calc = { dividend: dividend, deadline: deadline, rent: rent, donation: donation, refund: refund, ipo: ipoView, severance: severance, loan: loan, savings: savings };
 /* ======================= CALC END ======================= */
 
 /* ======================= 데이터 ======================= */
@@ -1241,12 +1699,93 @@ function calcRefund(){
   }
 }
 
+/* ======================= 금융 탭 ======================= */
+function segPick(id, attr, fallback){
+  var btns = qsa('#' + id + ' button'), i;
+  for (i = 0; i < btns.length; i++){
+    if (btns[i].classList.contains('on')) return btns[i].getAttribute(attr);
+  }
+  return fallback;
+}
+function wrapOn(id, on){
+  var e = $(id); if (!e) return;
+  if (on) e.classList.remove('hidden'); else e.classList.add('hidden');
+}
+
+function calcSeverance(){
+  var mode = segPick('svMode', 'data-mode', 'monthly');
+  var inEl = $('svInDate'), outEl = $('svOutDate');
+  var d0 = (inEl && inEl.value) ? dparse(inEl.value) : null;
+  var d1 = (outEl && outEl.value) ? dparse(outEl.value) : null;
+  var days = (d0 && d1) ? dayDiff(d1, d0) : 0;
+  if (days < 0) days = 0;
+  var avg = mode === 'daily' ? num('svDaily') : (num('svMonthly') * 3 / 91);
+  var r = Calc.severance({ days: days, avgDaily: avg });
+
+  roll('svNet', r.net);
+  txt('svGross', won(r.gross));
+  txt('svTenure', r.days > 0 ? f2(r.years) + '년 / ' + won(r.avgDaily) : '날짜 입력');
+  txt('svDeduct', won(r.deduct));
+  txt('svConv', won(r.converted));
+  txt('svConvDeduct', won(r.convDeduct));
+  txt('svBase', won(r.base));
+  txt('svTax', won(r.totalTax));
+  txt('svEff', f2(r.effRate) + '%');
+
+  if (r.days === 0){
+    show('svWarn', true);
+    txt('svWarnBody', '입사일과 퇴사일을 널으면 재직일수와 근속연수를 자동으로 계산합니다. 퇴사일이 입사일보다 빠르면 모두 0으로 계산됩니다.');
+  } else if (r.days < 365){
+    show('svWarn', true);
+    txt('svWarnBody', '재직일수 ' + comma(r.days) + '일. 근로자퇴직급여 보장법상 계속근로기간 1년 미만이면 법정 퇴직금 지급 대상이 아닙니다(사규로 더 줄 수는 있습니다). 위 숫자는 참고용입니다.');
+  } else {
+    show('svWarn', false);
+  }
+}
+
+function calcLoan(){
+  var r = Calc.loan({ principal: num('lnPrincipal'), rate: num('lnRate'), months: num('lnMonths') });
+  roll('lnMonthly', r.eq.monthly);
+  txt('lnTotal', won(r.eq.total));
+  txt('lnInterest', won(r.eq.interest));
+  txt('lnPrFirst', won(r.pr.first));
+  txt('lnPrLast', won(r.pr.last));
+  txt('lnBl', won(r.bl.monthly));
+  txt('lnSave', won(r.save));
+
+  html('lnTableBody',
+    '<tr><td class="lbl">원리금균등</td><td>' + comma(r.eq.monthly) + '</td><td>' + comma(r.eq.interest) + '</td><td>' + comma(r.eq.total) + '</td></tr>' +
+    '<tr><td class="lbl">원금균등</td><td class="sm">' + comma(r.pr.first) + '</td><td class="pos">' + comma(r.pr.interest) + '</td><td>' + comma(r.pr.total) + '</td></tr>' +
+    '<tr><td class="lbl">만기일시</td><td>' + comma(r.bl.monthly) + '</td><td>' + comma(r.bl.interest) + '</td><td>' + comma(r.bl.total) + '</td></tr>');
+}
+
+function calcSavings(){
+  var mode = segPick('sgMode', 'data-mode', 'deposit');
+  var r = Calc.savings({ mode: mode, amount: num('sgAmount'), rate: num('sgRate'), months: num('sgMonths') });
+  roll('sgNet', r.net);
+  txt('sgBase', won(r.principal));
+  txt('sgInt', won(r.interest));
+  txt('sgTax', won(r.tax));
+  txt('sgExempt', won(r.exempt));
+  txt('sgSave', won(r.save));
+  txt('sgAmountLab', mode === 'save' ? '월 납입액' : '예치 원금');
+
+  if (r.overLimit){
+    show('sgWarn', true);
+    txt('sgWarnBody', '원금 합계 ' + won(r.principal) + '이 비과세 종합저축 1인 한도 5,000만 원을 넘습니다. 넘는 원금에서 나오는 이자는 15.4%가 과세되므로 실제 비과세 수령액은 표시 금액보다 적습니다.');
+  } else {
+    show('sgWarn', false);
+  }
+}
+
 /* ======================= 초기화 ======================= */
 function setDefaults(){
   var t = new Date();
   var y = t.getFullYear();
   var dl = $('dlDate'); if (dl && !dl.value) dl.value = y + '-12-31';
   var rf = $('rfDate'); if (rf && !rf.value) rf.value = ymd(addDays(t, -40));
+  var si = $('svInDate'); if (si && !si.value) si.value = ymd(addDays(t, -1826));
+  var so = $('svOutDate'); if (so && !so.value) so.value = ymd(t);
 }
 
 function wire(){
@@ -1335,6 +1874,48 @@ function wire(){
       calcRefund();
     });
   });
+
+  ['svInDate','svOutDate'].forEach(function(id){
+    var e = $(id); if (!e) return;
+    e.addEventListener('change', calcSeverance);
+  });
+  ['svMonthly','svDaily'].forEach(function(id){
+    var e = $(id); if (!e) return;
+    e.addEventListener('input', function(){ e.value = e.value.replace(/[^0-9]/g, ''); calcSeverance(); });
+  });
+  qsa('#svMode button').forEach(function(b){
+    b.addEventListener('click', function(){
+      qsa('#svMode button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      var monthly = b.getAttribute('data-mode') !== 'daily';
+      wrapOn('svMonthlyWrap', monthly);
+      wrapOn('svDailyWrap', !monthly);
+      calcSeverance();
+    });
+  });
+
+  ['lnPrincipal','lnMonths'].forEach(function(id){
+    var e = $(id); if (!e) return;
+    e.addEventListener('input', function(){ e.value = e.value.replace(/[^0-9]/g, ''); calcLoan(); });
+  });
+  if ($('lnRate')) $('lnRate').addEventListener('input', function(){
+    var e = $('lnRate'); e.value = e.value.replace(/[^0-9.]/g, ''); calcLoan();
+  });
+
+  ['sgAmount','sgMonths'].forEach(function(id){
+    var e = $(id); if (!e) return;
+    e.addEventListener('input', function(){ e.value = e.value.replace(/[^0-9]/g, ''); calcSavings(); });
+  });
+  if ($('sgRate')) $('sgRate').addEventListener('input', function(){
+    var e = $('sgRate'); e.value = e.value.replace(/[^0-9.]/g, ''); calcSavings();
+  });
+  qsa('#sgMode button').forEach(function(b){
+    b.addEventListener('click', function(){
+      qsa('#sgMode button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      calcSavings();
+    });
+  });
 }
 
 function boot(){
@@ -1346,6 +1927,9 @@ function boot(){
   calcRent();
   calcDonation();
   calcRefund();
+  calcSeverance();
+  calcLoan();
+  calcSavings();
   wire();
 }
 
