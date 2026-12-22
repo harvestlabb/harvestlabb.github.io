@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1202740557730977" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d2740">
+<meta name="description" content="기프티콘 잔액 환불액을 신유형 상품권 표준약관 기준으로 계산하고, 금융소득 2,000만 원·건강보험·고향사랑기부금 세금 기준을 한눈에 체크합니다.">
+<title>기프티콘 잔액 환불·금융소득 환급 세금 체크 계산기 | 머니 툴박스</title>
+<link rel="canonical" href="https://harvestlabb.github.io/refund/">
+<meta property="og:title" content="기프티콘 잔액 환불·금융소득 환급 세금 체크 계산기 | 머니 툴박스">
+<meta property="og:description" content="기프티콘 잔액 환불액을 신유형 상품권 표준약관 기준으로 계산하고, 금융소득 2,000만 원·건강보험·고향사랑기부금 세금 기준을 한눈에 체크합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://harvestlabb.github.io/refund/">
+<meta property="og:locale" content="ko_KR">
+<meta name="robots" content="index,follow">
+<style>
+
+:root{
+  --bg:#f3f5f7; --bg-2:#eef1f4; --card:#ffffff; --card-2:#fbfcfd;
+  --ink:#111f2b; --ink-2:#59697a; --ink-3:#728190;
+  --line:#e2e8ee; --line-2:#eef2f6;
+  --navy:#0d2740; --navy-2:#173f5f; --navy-3:#1e4d72;
+  --em:#0e9f6e; --em-2:#31c48d; --em-soft:#e6f6ef;
+  --amber:#a8710f; --amber-soft:#fdf5e4;
+  --red:#c0392b; --red-soft:#fdeceb;
+  --radius:18px;
+  --shadow:0 1px 2px rgba(13,39,64,.04), 0 10px 24px rgba(13,39,64,.06);
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --mono:"JetBrains Mono","Barlow Condensed",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --display:"Black Han Sans","Pretendard",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c1219; --bg-2:#111a23; --card:#151f29; --card-2:#131c25;
+    --ink:#e9f1f7; --ink-2:#a2b3c1; --ink-3:#7b8c9b;
+    --line:#243444; --line-2:#1d2b38;
+    --em-soft:#122c23; --amber-soft:#2b2413; --red-soft:#2c1a18;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 28px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:15.5px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(74px + env(safe-area-inset-bottom));
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+input,textarea,select,.selectable{-webkit-user-select:text; user-select:text; -webkit-touch-callout:default}
+h1,h2,h3,p{margin:0}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select{font-family:inherit;color:inherit}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative; overflow:hidden; color:#eef6fb;
+  background:linear-gradient(158deg,#0b2137 0%,#17405f 58%,#0e2c47 100%);
+  padding:calc(16px + env(safe-area-inset-top)) 18px 18px;
+}
+.hero::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.055) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 26px);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.35) 62%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.35) 62%,transparent 100%);
+}
+.hero-in{position:relative; z-index:1; max-width:760px; margin:0 auto}
+.handle{width:72px;height:9px;border-radius:6px;background:linear-gradient(180deg,#96adbe,#6d8698);position:relative;margin:2px 0 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.handle::before,.handle::after{content:"";position:absolute;top:2px;width:5px;height:5px;border-radius:50%;background:#2a3f52}
+.handle::before{left:6px}.handle::after{right:6px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand h1{font-family:var(--display); font-size:30px; letter-spacing:.2px; line-height:1.1}
+.brand .mono{font-family:var(--mono);font-size:11px;letter-spacing:2.2px;color:#8fb0c7;text-transform:uppercase}
+.tagline{margin-top:9px;font-size:14px;color:#bcd2e2;max-width:34em;line-height:1.5}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hero-meta span{
+  font-size:11.5px;font-weight:600;letter-spacing:.2px;color:#cfe0ec;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);
+  padding:5px 9px;border-radius:999px;
+}
+.hero-meta b{font-family:var(--mono);font-weight:600;color:#7ef0c0}
+.hero-meta span.alert{background:rgba(214,158,46,.22);border-color:rgba(214,158,46,.55);color:#ffdda6}
+
+/* ---------- layout ---------- */
+main{max-width:760px;margin:0 auto;padding:0 14px 28px}
+.panel{display:none;animation:fade .22s ease both}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.sec-head{display:flex;align-items:flex-start;gap:11px;padding:20px 2px 12px}
+.sec-head .num{
+  font-family:var(--mono);font-size:12px;font-weight:700;color:#fff;background:var(--navy);
+  padding:3px 7px;border-radius:7px;letter-spacing:.5px;margin-top:3px;
+}
+@media (prefers-color-scheme: dark){ .sec-head .num{background:var(--navy-3)} }
+.sec-head h2{font-size:19px;letter-spacing:-.3px;line-height:1.25}
+.sec-head .sub{font-size:12.5px;color:var(--ink-3);margin-top:2px}
+
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px; box-shadow:var(--shadow); margin-bottom:14px;
+}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.card-h h3{font-size:16px;letter-spacing:-.2px}
+.card-h .hint{font-size:11.5px;color:var(--ink-3)}
+.lead{font-size:13px;color:var(--ink-2);margin:-4px 0 12px}
+.note{font-size:11.8px;color:var(--ink-3);line-height:1.55;margin-top:10px}
+.note b{color:var(--ink-2)}
+.grid2{display:grid;grid-template-columns:1fr;gap:0}
+@media (min-width:760px){ .grid2{grid-template-columns:1fr 1fr;gap:14px;align-items:start} }
+.cols{display:block}
+@media (min-width:980px){
+  .cols{display:grid;grid-template-columns:1.06fr .94fr;gap:16px;align-items:start}
+  .cols > div{min-width:0}
+}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 11px}
+.stat span{display:block;font-size:11.5px;color:var(--ink-3);font-weight:600}
+.stat b{font-family:var(--mono);font-size:20px;letter-spacing:-.5px}
+.stat b i{font-style:normal;font-size:12px;color:var(--ink-3);margin-left:2px}
+
+/* ---------- chips / filters ---------- */
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+  padding:8px 12px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);font-size:13px;font-weight:600;color:var(--ink-2);
+  transition:.15s;
+}
+.chip b{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);font-weight:700}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip.on b{color:#8ff0c6}
+@media (prefers-color-scheme: dark){ .chip.on{background:var(--navy-3);border-color:var(--navy-3)} }
+
+/* ---------- week rail ---------- */
+.rail{display:flex;gap:4px;overflow-x:auto;padding:0 2px 12px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.day{
+  flex:0 0 auto;width:44px;padding:8px 0 7px;border-radius:13px;text-align:center;
+  background:var(--card);border:1px solid var(--line);
+}
+.day u{display:block;text-decoration:none;font-size:11px;color:var(--ink-3);font-weight:600}
+.day b{display:block;font-family:var(--mono);font-size:17px;letter-spacing:-.5px;line-height:1.2}
+.day i{display:block;font-style:normal;font-size:9.5px;font-weight:700;color:var(--em);margin-top:1px;min-height:12px}
+.day.today{border-color:var(--em);box-shadow:inset 0 0 0 1px var(--em)}
+.day.on{background:var(--navy);border-color:var(--navy)}
+.day.on u,.day.on b{color:#fff}
+.day.on i{color:#8ff0c6}
+
+/* ---------- ipo cards ---------- */
+.list{display:flex;flex-direction:column;gap:9px}
+.ipo{
+  background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line);
+  border-radius:14px;padding:12px 13px;box-shadow:var(--shadow);cursor:pointer;
+  transition:transform .12s ease;
+}
+.ipo:active{transform:scale(.995)}
+.ipo.t-navy{border-left-color:var(--navy)}
+.ipo.t-em{border-left-color:var(--em)}
+.ipo.t-amber{border-left-color:#d69e2e}
+.ipo.t-muted{border-left-color:var(--line);opacity:.72}
+.ipo-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ipo .nm{font-size:16px;font-weight:700;letter-spacing:-.2px}
+.ipo .nm em{font-style:normal;font-size:11px;font-weight:600;color:var(--ink-3);margin-left:5px;border:1px solid var(--line);border-radius:5px;padding:1px 4px;vertical-align:2px}
+.ipo .meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:5px;font-size:12.5px;color:var(--ink-2)}
+.ipo .meta span{white-space:nowrap}
+.ipo .meta span + span::before{content:"·";margin-right:10px;color:var(--ink-3)}
+.ipo .nt{margin-top:6px;font-size:11.8px;color:var(--ink-3);line-height:1.45}
+.dd{flex:0 0 auto;text-align:right}
+.dd b{display:block;font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:-.4px}
+.dd span{display:block;font-size:10.5px;color:var(--ink-3)}
+.dd.hot b{color:var(--red)}
+.dd.soon b{color:var(--em)}
+.dd.mute b{color:var(--ink-3);font-size:12.5px}
+.src{font-size:11px;color:var(--ink-3);margin:10px 2px 14px;line-height:1.5}
+
+/* ---------- ad slot ---------- */
+.ad{
+  border:1.5px dashed #c3ced8;border-radius:14px;background:
+    repeating-linear-gradient(45deg,rgba(0,0,0,.012) 0 8px,transparent 8px 16px);
+  min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;margin:14px 0;padding:14px;text-align:center;
+}
+@media (prefers-color-scheme: dark){ .ad{border-color:#33465a} }
+.ad b{font-family:var(--mono);font-size:11.5px;letter-spacing:.6px;color:var(--ink-3);font-weight:600}
+.ad span{font-size:10.5px;color:var(--ink-3);opacity:.8}
+
+/* ---------- form ---------- */
+.fields{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media (min-width:380px){ .fields.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
+.field{display:block;min-width:0}
+.flabel{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.inp{
+  display:flex;align-items:center;gap:6px;height:52px;padding:0 13px;min-width:0;
+  background:var(--card-2);border:1px solid var(--line);border-radius:13px;
+  transition:border-color .15s, box-shadow .15s;
+}
+.inp:focus-within{border-color:var(--em);box-shadow:0 0 0 3px rgba(14,159,110,.14)}
+.inp input.pop{animation:pop .3s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06);color:var(--em)}100%{transform:scale(1)}}
+.inp input{
+  flex:1 1 auto;min-width:0;border:0;background:none;outline:none;
+  font-family:var(--mono);font-size:19px;font-weight:600;letter-spacing:-.4px;text-align:right;
+}
+.inp input::placeholder{color:var(--ink-3);font-weight:400}
+.inp i{font-style:normal;font-size:12.5px;color:var(--ink-3);flex:0 0 auto}
+.inp.sel{padding:0 8px 0 12px}
+.inp select{
+  flex:1 1 auto;min-width:0;width:100%;border:0;background:none;outline:none;font-size:15px;font-weight:600;
+  height:100%;padding-right:4px;text-overflow:ellipsis;
+}
+.seg{display:flex;background:var(--bg-2);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;padding:9px 6px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme: dark){ .seg button.on{background:#26394b} }
+
+/* ---------- result card ---------- */
+.out{
+  margin-top:14px;border-radius:16px;padding:15px 16px 13px;color:#eaf3fa;
+  background:linear-gradient(155deg,#123a58 0%,#0d2740 72%);
+  box-shadow:0 10px 24px rgba(13,39,64,.18);
+}
+.out .lab{font-size:11.5px;font-weight:700;letter-spacing:.7px;color:#93b3ca}
+.out .big{font-family:var(--mono);font-size:30px;font-weight:700;letter-spacing:-1px;line-height:1.2;margin:3px 0 4px;color:#fff}
+.out .big em{font-style:normal;font-size:15px;color:#7ef0c0;margin-left:4px;letter-spacing:0}
+.orow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-top:1px dashed rgba(255,255,255,.16);font-size:13.5px;color:#c8dbe9}
+.orow:first-of-type{border-top:0}
+.orow b{font-family:var(--mono);font-size:15px;font-weight:600;color:#fff;letter-spacing:-.3px}
+.orow.hl b{color:#7ef0c0}
+.orow.dim{color:#8aa7bd}
+.orow.dim b{color:#c8dbe9;font-weight:500}
+
+/* ---------- misc blocks ---------- */
+.warn{
+  margin-top:12px;border-radius:13px;padding:12px 13px;background:var(--amber-soft);
+  border:1px solid rgba(214,158,46,.35);font-size:12.3px;line-height:1.55;color:var(--ink-2);
+}
+.warn b{display:block;color:var(--amber);font-size:12.8px;margin-bottom:3px}
+.info{margin-top:12px;border-radius:13px;padding:12px 13px;background:var(--em-soft);border:1px solid rgba(14,159,110,.25);font-size:12.3px;line-height:1.55;color:var(--ink-2)}
+.info b{color:var(--em)}
+.hidden{display:none !important}
+
+.conds{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:7px}
+.conds li{display:flex;gap:8px;align-items:flex-start;font-size:12.3px;line-height:1.45;color:var(--ink-2)}
+.conds li::before{content:"✓";flex:0 0 auto;width:16px;height:16px;border-radius:50%;background:var(--em-soft);color:var(--em);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.conds li.no{color:var(--red)}
+.conds li.no::before{content:"!";background:var(--red-soft);color:var(--red)}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:12.8px;color:var(--ink-2);padding:7px 0;cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:19px;height:19px;margin:1px 0 0;border:1.5px solid var(--line);border-radius:6px;background:var(--card-2);position:relative}
+.check input:checked{background:var(--em);border-color:var(--em)}
+.check input:checked::after{content:"";position:absolute;left:6px;top:2.5px;width:4.5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.tile{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:11px 12px;text-align:center}
+.tile span{display:block;font-size:11.5px;color:var(--ink-3);font-weight:600}
+.tile b{display:block;font-family:var(--mono);font-size:23px;letter-spacing:-1px;line-height:1.3}
+.tile em{display:block;font-style:normal;font-size:11px;color:var(--ink-3)}
+.tile.hit{background:var(--em-soft);border-color:rgba(14,159,110,.3)}
+.tile.hit b{color:var(--em)}
+
+.bar{position:relative;height:11px;border-radius:7px;background:var(--bg-2);overflow:hidden;margin:14px 0 6px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#0e9f6e,#4fd1a5);transition:width .35s ease}
+.bar s{position:absolute;top:-2px;bottom:-2px;width:2px;background:#b0bcc7;opacity:.9}
+.barlab{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3)}
+
+.tbl{width:100%;border-collapse:collapse;margin-top:12px;font-size:12.3px}
+.tbl th,.tbl td{padding:7px 4px;border-bottom:1px solid var(--line-2);text-align:right}
+.tbl th{color:var(--ink-3);font-weight:600;font-size:11px}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{font-family:var(--mono);letter-spacing:-.3px}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.pos{color:var(--em);font-weight:600}
+
+/* ---------- guide / accordion ---------- */
+.guide{margin-bottom:14px}
+.guide details{border-top:1px solid var(--line-2)}
+.guide details:first-of-type{border-top:0}
+.guide summary{display:flex;align-items:center;gap:8px;padding:12px 2px;font-size:13.6px;font-weight:600;line-height:1.45;color:var(--ink);cursor:pointer;list-style:none}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::after{content:"+";margin-left:auto;flex:0 0 auto;font-family:var(--mono);font-size:15px;color:var(--ink-3);font-weight:600}
+.guide details[open] summary::after{content:"–"}
+.guide .dbody{padding:2px 2px 15px;font-size:12.8px;line-height:1.72;color:var(--ink-2)}
+.guide .dbody p{margin:0 0 9px}
+.guide .dbody p:last-child{margin-bottom:0}
+.guide .dbody ol,.guide .dbody ul{margin:0 0 9px;padding-left:19px}
+.guide .dbody li{margin:4px 0}
+.guide .dbody b{color:var(--ink);font-weight:600}
+.guide .srcline{margin:12px 0 0;padding-top:11px;border-top:1px dashed var(--line);font-size:11.4px;line-height:1.6;color:var(--ink-3)}
+.guide .srcline b{color:var(--ink-2)}
+.tbl td.sm{font-size:11.6px}
+.tbl td.lbl{font-family:var(--sans);font-weight:600;letter-spacing:0;color:var(--ink-2)}
+
+/* ---------- tab bar ---------- */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;
+  background:var(--card);
+  background:color-mix(in srgb, var(--card) 90%, transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+  max-width:760px;margin:0 auto;
+}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0 3px;border-radius:12px;color:var(--ink-3)}
+.tab u{text-decoration:none;font-size:18px;line-height:1;filter:saturate(.25) opacity(.75);transition:.15s}
+.tab span{font-size:10.5px;font-weight:600;letter-spacing:-.2px}
+.tab.on{color:var(--navy)}
+.tab.on u{filter:none;transform:translateY(-1px)}
+@media (prefers-color-scheme: dark){ .tab.on{color:#7ef0c0} }
+
+footer{max-width:760px;margin:0 auto;padding:6px 16px 22px;font-size:10.8px;color:var(--ink-3);line-height:1.6}
+footer b{color:var(--ink-2)}
+.flinks{display:inline-block;margin-top:6px}
+.flinks a{color:var(--ink-2);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
+.flinks a:hover{color:var(--em);border-bottom-color:var(--em)}
+.fmail{font-family:var(--mono);color:var(--ink-2);letter-spacing:-.2px}
+@media (min-width:980px){
+  body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+  .tabbar{
+    max-width:420px; bottom:16px; padding:6px; border-radius:16px;
+    border:1px solid var(--line); box-shadow:0 10px 28px rgba(13,39,64,.14);
+  }
+}
+
+/* ---------- 워터마크 ---------- */
+.wm{
+  position:fixed; inset:0; width:100%; height:100%; z-index:5;
+  pointer-events:none; -webkit-user-select:none; user-select:none;
+  color:var(--ink); opacity:.052;
+}
+@media (prefers-color-scheme: dark){ .wm{color:#dfeaf3; opacity:.05} }
+
+/* ---------- 참고용 안내 · 면책 고지 ---------- */
+.notice{
+  margin:14px 0 2px; padding:13px 14px; border-radius:16px;
+  background:var(--amber-soft); border:1px solid rgba(214,158,46,.34);
+  box-shadow:var(--shadow);
+}
+.notice-h{display:flex;align-items:center;gap:7px;font-size:12.6px;font-weight:700;color:var(--amber);line-height:1.4}
+.notice-badge{
+  flex:none; font-size:9.8px; font-weight:800; letter-spacing:.04em;
+  color:#6b4a0d; background:#f6e0b0; border-radius:999px; padding:3px 8px;
+}
+@media (prefers-color-scheme: dark){ .notice-badge{color:#2b2413;background:#e6c988} }
+.notice p{margin-top:7px; font-size:11.9px; line-height:1.62; color:var(--ink-2)}
+.notice p b{color:var(--ink);font-weight:700}
+.notice details{margin-top:8px}
+.notice summary{
+  list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:5px;
+  font-size:11.4px; font-weight:700; color:var(--amber);
+  border-bottom:1px solid rgba(214,158,46,.5); padding-bottom:1px;
+}
+.notice summary::-webkit-details-marker{display:none}
+.notice summary::after{content:"⌄"; font-size:11px}
+.notice details[open] summary::after{content:"⌃"}
+.notice-links{margin-top:6px !important; font-size:11.2px !important; line-height:1.7}
+.notice-links a{color:var(--amber); font-weight:700; text-decoration:none; border-bottom:1px solid rgba(214,158,46,.5)}
+.out .lab{display:flex; align-items:center; flex-wrap:wrap; gap:6px}
+.reftag{
+  flex:none; font-size:9.5px; font-weight:800; letter-spacing:.02em;
+  color:#ffe6b8; background:rgba(255,221,166,.22); border:1px solid rgba(255,221,166,.55);
+  border-radius:999px; padding:2px 7px; line-height:1.4;
+}
+
+/* ---------- 푸터 면책 · 출처 ---------- */
+.foot-disc{
+  margin-bottom:8px; padding:11px 12px; border-radius:12px; font-size:10.9px; line-height:1.68;
+  background:var(--card-2); border:1px solid var(--line); color:var(--ink-2);
+}
+.foot-disc b{color:var(--ink); font-weight:700}
+.foot-src{margin:0 0 8px; font-size:10.7px; line-height:1.65; color:var(--ink-3)}
+.foot-src b{color:var(--ink-2)}
+footer .copy{display:block; margin-top:7px; font-weight:700; letter-spacing:.02em; color:var(--ink-2)}
+/* ---------- 사이트 통합 네비 (hero 내부) ---------- */
+.sitenav{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px;position:relative;z-index:1}
+.sitenav a{font-size:12px;font-weight:600;color:#c8dbe9;text-decoration:none;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);white-space:nowrap}
+.sitenav a[aria-current="page"]{background:rgba(126,240,192,.18);border-color:rgba(126,240,192,.45);color:#fff}
+/* ---------- 허브 바로가기 카드 ---------- */
+.hubsec{margin:16px 0 4px}
+.hub-h{font-size:17px;letter-spacing:-.2px;margin:14px 2px 4px}
+.hub-sub{font-size:12px;color:var(--ink-3);margin:0 2px 10px}
+.hubgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+@media (min-width:560px){.hubgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hubcard{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 11px;box-shadow:var(--shadow)}
+.hubcard:active{transform:translateY(1px)}
+.hubcard em{display:inline-block;font-style:normal;font-size:9.8px;font-weight:800;color:var(--em);background:var(--em-soft);border-radius:999px;padding:2px 7px;margin-bottom:5px}
+.hubcard.life em{color:var(--amber);background:var(--amber-soft)}
+.hubcard b{display:block;font-size:13.4px;letter-spacing:-.2px;line-height:1.35}
+.hubcard span{display:block;margin-top:3px;font-size:11.2px;color:var(--ink-2);line-height:1.5}
+.hubguides{display:grid;gap:7px}
+.hubguide{display:flex;gap:8px;align-items:flex-start;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.6px;line-height:1.45}
+.hubguide u{text-decoration:none;flex:none;font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--em);background:var(--em-soft);border-radius:6px;padding:2px 6px;margin-top:1px}
+.hubguide b{font-weight:600}
+.hubmore{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--navy-3);text-decoration:none;border-bottom:1px solid var(--line)}
+@media (prefers-color-scheme: dark){ .hubmore{color:#7ec8f2} }
+
+
+/* ---------- 1단계 보강: 공통 서브페이지 (index.html 스타일 뒤에 덧붙임) ---------- */
+body{padding-bottom:28px}
+@media (min-width:980px){ body{padding-bottom:28px} }
+.subtop{position:relative;background:linear-gradient(158deg,#0b2137 0%,#17405f 58%,#0e2c47 100%);color:#eef6fb;padding:calc(11px + env(safe-area-inset-top)) 16px 11px}
+.subtop .in{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;justify-content:space-between}
+.brandlink{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:20px;color:#fff;text-decoration:none;letter-spacing:.2px;white-space:nowrap}
+.brandlink .mark{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:#7ef0c0;color:#0b2137;font-family:var(--mono);font-size:15px;font-weight:700}
+.subtop .sitenav{margin-top:0}
+.subhero{padding-bottom:22px}
+.subhero .crumbs{font-size:11.5px;color:#8fb0c7;margin-bottom:8px}
+.subhero .crumbs a{color:#bcd2e2;text-decoration:none}
+.subhero .kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:2px;color:#7ef0c0;margin-bottom:4px}
+.subhero .brand h1{font-family:var(--display);font-weight:400;font-size:clamp(24px,6.4vw,32px);line-height:1.22;letter-spacing:-.3px}
+.subhero .tagline{max-width:40em}
+.subpage-main{max-width:760px}
+.leadbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px;margin:12px 0 4px;box-shadow:var(--shadow)}
+.leadbox p{font-size:13.2px;color:var(--ink-2);line-height:1.64}
+.leadbox p + p{margin-top:8px}
+.leadbox p b{color:var(--ink)}
+.leadbox a,.card a{color:var(--navy-3);font-weight:600}
+@media (prefers-color-scheme: dark){ .leadbox a,.card a{color:#7ec8f2} }
+.relbox{margin:16px 0 4px}
+.relbox h2{font-size:16px;letter-spacing:-.2px;margin:0 0 9px}
+.relcards{display:grid;gap:8px}
+@media (min-width:560px){ .relcards{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.relcard{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 13px;box-shadow:var(--shadow)}
+.relcard b{display:block;font-size:13.2px;letter-spacing:-.2px;line-height:1.4}
+.relcard span{display:block;margin-top:3px;font-size:11.4px;color:var(--ink-2);line-height:1.5}
+.crumbs a:hover{text-decoration:underline}
+
+</style>
+</head>
+
+<body>
+<svg class="wm" id="wm" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <defs>
+    <pattern id="wmPat" width="300" height="122" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="0" y="16" font-size="12.5" font-weight="700" font-family="Pretendard, 'Malgun Gothic', sans-serif" letter-spacing="1.2" fill="currentColor">© HarvestLab · 무단 복제 금지</text>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#wmPat)"/>
+</svg>
+
+<header class="subtop">
+  <div class="in">
+    <a class="brandlink" href="../"><span class="mark">₩</span> 머니 툴박스</a>
+    <nav class="sitenav" aria-label="사이트 메뉴">
+      <a href="../">홈</a>
+      <a href="../ipo/">공모주</a>
+      <a href="../dividend/">배당</a>
+      <a href="../tax/">고향사랑</a>
+      <a href="../refund/" aria-current="page">환급·세금</a>
+      <a href="../finance/">금융계산</a>
+      <a href="../life/">일상툴박스</a>
+      <a href="../guides/">가이드</a>
+      <a href="../about.html">소개</a>
+    </nav>
+  </div>
+</header>
+<header class="hero subhero">
+  <div class="hero-in">
+    <div class="handle" aria-hidden="true"></div>
+    <nav class="crumbs" aria-label="현재 위치"><a href="../">머니 툴박스</a> / 환급·세금 계산기</nav>
+    <div class="kicker">REFUND &amp; TAX CHECK</div>
+    <div class="brand">
+      <h1>환급·세금 체크 계산기</h1>
+    </div>
+    <p class="tagline">기프티콘 잔액 환불 계산 · 금융소득 2,000만 원 · 건강보험 · 세액공제 기준 체크</p>
+    
+  </div>
+</header>
+
+<main class="subpage-main">
+
+  <section class="notice" id="disclaimer" aria-label="참고용 안내 및 면책 고지">
+    <div class="notice-h"><span class="notice-badge">참고용</span>계산 결과는 참고용 시뮬레이션입니다</div>
+    <p>공모주·배당·연말정산·퇴직금·대출·예적금 계산 결과와 일정 정보는 공개된 법령·공시·세법을 바탕으로 한 <b>참고용 시뮬레이션</b>이며, <b>특정 종목의 매수·매도 추천이나 투자 권유가 아닙니다.</b> 개인별 소득·공제 요건·시장 상황에 따라 실제 세액과 수익이 달라질 수 있습니다.</p>
+    <details>
+      <summary>면책 고지 전문 보기</summary>
+      <p>본 사이트의 공모주·배당·연말정산·퇴직금·대출·예적금 계산 결과와 일정 정보는 공개된 법령·공시·세법을 바탕으로 한 <b>참고용 시뮬레이션</b>이며, <b>특정 종목의 매수·매도 추천이나 투자 권유가 아닙니다.</b> 개인별 소득·공제 요건·시장 상황에 따라 실제 세액과 수익이 달라질 수 있으며 <b>100% 정확성이나 투자 결과를 보장하지 않습니다.</b> 실제 세무·법률·투자 판단 및 분쟁 해결은 세무사·법조인 등 해당 분야 전문가와 상담 후 진행하시기 바랍니다.</p>
+      <p class="notice-links">공식 확인 <a href="https://dart.fss.or.kr" target="_blank" rel="noopener">금융감독원 DART</a> · <a href="https://www.krx.co.kr" target="_blank" rel="noopener">한국거래소(KRX)</a> · <a href="https://seibro.or.kr" target="_blank" rel="noopener">한국예탁결제원 SEIBro</a> · <a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청</a> · <a href="https://www.law.go.kr" target="_blank" rel="noopener">법령정보센터</a></p>
+      <p class="notice-links">도움받을 곳 <a href="tel:1332">금융감독원 1332</a> · <a href="tel:126">국세상담센터 126</a></p>
+    </details>
+  </section>
+
+  <section class="leadbox" aria-label="페이지 안내">
+    <p><b>환불받을 돈을 놓치지 않으려면 기준 금액과 기준 비율을 먼저 아는 것이 중요합니다.</b> 위 계산기는 기프티콘·신유형 상품권의 액면가·실제 결제 금액·사용 금액·구매일을 넣으면 구매 7일 이내 전액 환불, 유효기간 내 60%(1만 원 이하 80%) 이상 사용 시 잔액 환불, 유효기간 경과 후 5년 안 90~95% 청구 중 어디에 해당하는지 알려 줍니다.</p><p>아래 ‘금융소득·환급·세금 체크’ 표에서는 이자·배당 2,000만 원(종합과세·피부양자)과 1,000만 원(지역가입자 소득 반영) 기준, 고향사랑기부금 세액공제 구간을 2026년 기준으로 요약했습니다. 내 숫자로 직접 계산하려면 배당 계산기와 고향사랑 계산기를 함께 쓰세요.</p>
+  </section>
+
+  <section class="panel on" id="panel-refund" aria-label="기프티콘 잔액 환불 계산기">
+    <div class="sec-head">
+      <span class="num">04</span>
+      <div>
+        <h2>기프티콘 잔액 환불</h2>
+        <p class="sub">신유형 상품권 표준약관 기준</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <h3>잔액 얼마 돌려받나</h3>
+        <span class="hint">표준약관</span>
+      </div>
+      <div class="fields two">
+        <label class="field">
+          <span class="flabel">상품권 액면가</span>
+          <span class="inp"><input id="rfFace" inputmode="numeric" value="30000" aria-label="액면가"><i>원</i></span>
+        </label>
+        <label class="field">
+          <span class="flabel">실제 결제 금액</span>
+          <span class="inp"><input id="rfPaid" inputmode="numeric" value="30000" aria-label="결제 금액"><i>원</i></span>
+        </label>
+        <label class="field">
+          <span class="flabel">사용한 금액</span>
+          <span class="inp"><input id="rfUsed" inputmode="numeric" value="20000" aria-label="사용 금액"><i>원</i></span>
+        </label>
+        <label class="field">
+          <span class="flabel">구매일</span>
+          <span class="inp sel"><input type="date" id="rfDate" aria-label="구매일" style="font-family:var(--mono);font-size:16px;font-weight:600;border:0;outline:none;background:none;width:100%"></span>
+        </label>
+      </div>
+      <div class="seg" id="rfState" style="margin-top:10px">
+        <button class="on" data-exp="0">유효기간 내</button>
+        <button data-exp="1">유효기간 지남</button>
+      </div>
+
+      <div class="bar"><i id="rfBar"></i><s id="rfMark"></s></div>
+      <div class="barlab"><span id="rfUsedLab">사용률 0%</span><span id="rfThreshLab">환불 기준 60%</span></div>
+
+      <div class="out">
+        <div class="lab">현금으로 돌려받는 금액<span class="reftag">참고용</span></div>
+        <div class="big" id="rfCash">0<em>원</em></div>
+        <div class="orow"><span>남은 잔액</span><b id="rfBal">0원</b></div>
+        <div class="orow hl"><span>포인트로 환불</span><b id="rfPoint">0원</b></div>
+        <div class="orow dim"><span>공제되는 금액</span><b id="rfFee">0원</b></div>
+        <div class="orow dim"><span>소멸시효까지</span><b id="rfExpire">-</b></div>
+      </div>
+
+      <div class="warn hidden" id="rfWarn"><b id="rfWarnTitle"></b><span id="rfWarnBody"></span></div>
+      <div class="info hidden" id="rfInfo"><b id="rfInfoTitle"></b><span id="rfInfoBody"></span></div>
+
+      <ul class="conds" style="margin-top:14px">
+        <li>구매일부터 7일 이내에는 이유를 묻지 않고 구매액 전액 환불</li>
+        <li>유효기간 내에는 액면가의 60% 이상 사용 시 잔액 환불 (1만 원 이하 상품권은 80%)</li>
+        <li>유효기간이 지나도 5년 안에는 청구 가능 — 5만 원 이하 90%, 5만 원 초과 95% 현금</li>
+        <li>현금 대신 포인트로 받으면 100% 환불</li>
+      </ul>
+    </div>
+
+    <div class="ad">
+      <b>[ AdSense 320×100 배너 영역 ]</b>
+      <span>광고 승인 후 이 자리에 삽입됩니다</span>
+    </div>
+
+    <div class="card guide">
+      <div class="card-h">
+        <h3>기프티콘 환불 가이드 &amp; FAQ</h3>
+        <span class="hint">펼쳐서 보기</span>
+      </div>
+      <details open>
+        <summary>사용 가이드 — 신유형 상품권 표준약관 기준</summary>
+        <div class="dbody">
+          <ol>
+            <li><b>입력</b> — 액면가와 실제 결제 금액, 사용 금액, 구매일을 넣습니다. 둘을 다르게 넣는 이유는 할인 구매분의 환불 기준이 ‘실제 결제액’이기 때문입니다.</li>
+            <li><b>7일 이내</b> — 구매일부터 7일 안에는 이유를 묻지 않고 결제액 전액을 돌려받습니다(청약철회). 사용한 금액까지 포함해 전액입니다.</li>
+            <li><b>유효기간 안</b> — 액면가의 60%(1만 원 이하 상품권은 80%) 이상을 써야 잔액을 환불받습니다. 막대 그래프의 기준선을 넘었는지 보면 됩니다.</li>
+            <li><b>유효기간 경과</b> — 5년 안에는 청구할 수 있고, 5만 원 이하 90%·5만 원 초과 95%가 현금으로 돌아옵니다. 현금 대신 포인트로 받으면 100%입니다.</li>
+            <li><b>소멸</b> — 구매(충전)일부터 5년이 지나면 상사채권 소멸시효로 환불을 요구할 수 없습니다.</li>
+          </ol>
+        </div>
+      </details>
+      <details>
+        <summary>Q. 60%를 못 채웠으면 아무것도 못 받나요?</summary>
+        <div class="dbody"><p>유효기간 안에는 잔액 환불이 되지 않습니다. 다만 유효기간이 지나면 5년 안에 90~95%를 청구할 수 있으니, 남은 금액이 크고 당장 쓸 일이 없다면 유효기간 경과 후 청구가 오히려 유리할 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>Q. 포인트로 받으면 손해인가요?</summary>
+        <div class="dbody"><p>금액은 100%로 같지만 현금이 아니라서 사용처가 발행사·제휴 브랜드로 한정되고, 유효기간이 붙는 경우가 많습니다. 현금이 급하면 낮은 비율의 현금 환불을 택하게 되는 구조입니다.</p></div>
+      </details>
+      <details>
+        <summary>Q. 액면가 3만 원권을 2만 7천 원에 샀으면 얼마 받나요?</summary>
+        <div class="dbody"><p>실제 결제액 기준입니다. 2만 7,000원에서 사용한 만큼을 뺀 금액이 환불 기준이 되고, 여기에 60%·90% 같은 비율이 적용됩니다. 액면가로 계산하면 실제보다 많이 받는다고 착각하기 쉬운 부분입니다.</p></div>
+      </details>
+      <details>
+        <summary>Q. 어디에 요구하면 되나요?</summary>
+        <div class="dbody"><p>발행사 고객센터에 청구하는 것이 원칙입니다. 거절당하면 한국소비자원(1372)에 상담하고 분쟁조정을 신청할 수 있습니다. 구매 내역·사용 내역 캡처를 함께 보관하세요.</p></div>
+      </details>
+      <p class="srcline"><b>출처</b> · 공정거래위원회 「신유형 상품권 표준약관」 · 「소비자기본법」 · 상법 제64조(상사 소멸시효 5년) · 한국소비자원 소비자상담</p>
+    </div>
+  </section>
+
+  <div class="card" id="taxcheck">
+    <div class="card-h">
+      <h3>금융소득·환급·세금 체크</h3>
+      <span class="hint">2026년 기준 요약</span>
+    </div>
+    <table class="tbl">
+      <thead><tr><th>항목</th><th>기준</th><th>넘으면</th></tr></thead>
+      <tbody>
+        <tr><td class="lbl">금융소득 종합과세</td><td>이자+배당 연 2,000만 원 초과</td><td>2,000만 원까지는 원천징수세율(14%+지방세), 초과분은 다른 소득과 합산해 기본세율(6~45%)로 정산</td></tr>
+        <tr><td class="lbl">건강보험 피부양자</td><td>연소득 합계 2,000만 원 이하</td><td>자격 상실 → 지역가입자로 전환</td></tr>
+        <tr><td class="lbl">지역가입자 소득 반영</td><td>이자+배당 연 1,000만 원 초과</td><td>금융소득 전액을 소득월액에 반영(건강보험료율 7.19%)</td></tr>
+        <tr><td class="lbl">고향사랑기부금</td><td>10만 원까지 100% 세액공제</td><td>10~20만 원 44%, 20만 원 초과 16.5% (특별재난지역 33%)</td></tr>
+        <tr><td class="lbl">기프티콘 잔액 환불</td><td>유효기간 내 60% 이상 사용(1만 원 이하 80%)</td><td>기준 미달이면 유효기간 경과 후 5년 안 90~95% 청구</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><b>바로가기</b> · 배당·이자 세후 금액은 <a href="../dividend/">배당 계산기</a>에서, 고향사랑기부금 공제액은 <a href="../tax/">고향사랑 계산기</a>에서, 금융소득·건보료 기준 해설은 <a href="../guides/dividend-health-insurance.html">건강보험 가이드</a>에서 확인하세요.</p>
+  </div>
+
+  <section class="relbox" aria-label="관련 가이드">
+    <h2>이 계산기와 함께 보는 가이드</h2>
+    <div class="relcards">
+      <a class="relcard" href="../guides/dividend-tax.html"><b>배당금 세금 15.4%와 금융소득종합과세 2,000만 원 기준</b><span>배당소득 원천징수 15.4% 구조, 금융소득 2,000만 원 초과 시 종합과세·비교과세, ISA 9.9% 분리과세 비교.</span></a>
+      <a class="relcard" href="../guides/dividend-health-insurance.html"><b>이자·배당소득과 건강보험료 피부양자·지역가입자 기준</b><span>2026년 건강보험료율 7.19% 기준으로 피부양자 소득·재산 요건, 지역가입자 1,000만 원 단서, 직장가입자 보수 외 소득을 정리.</span></a>
+      <a class="relcard" href="../guides/hometown-tax-credit.html"><b>고향사랑기부금 10만 원 전액 세액공제와 답례품 계산법</b><span>2026년 기부분부터 10만~20만 원 구간이 44%로 오른 고향사랑기부금 세액공제 구조와 답례품 30% 계산법.</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-disc"><b>면책 고지</b> · 본 사이트의 공모주·배당·연말정산·퇴직금·대출·예적금 계산 결과와 일정 정보는 공개된 법령·공시·세법을 바탕으로 한 <b>참고용 시뮬레이션</b>이며, <b>특정 종목의 매수·매도 추천이나 투자 권유가 아닙니다.</b> 개인별 소득·공제 요건·시장 상황에 따라 실제 세액과 수익이 달라질 수 있으며 <b>100% 정확성이나 투자 결과를 보장하지 않습니다.</b> 실제 세무·법률·투자 판단 및 분쟁 해결은 세무사·법조인 등 해당 분야 전문가와 상담 후 진행하시기 바랍니다.</div>
+  <p class="foot-src"><b>공식 출처</b> · 공모주·배당 일정은 금융감독원 전자공시시스템(DART)·한국거래소(KRX)·한국예탁결제원(SEIBro) 공시를 38커뮤니케이션 공모일정·각 증권사 공지와 대조해 정리합니다. 세금·금융 계산은 국세청 안내와 소득세법·조세특례제한법·근로자퇴직급여 보장법·고향사랑 기부금에 관한 법률·은행 여신거래기본약관을 기준으로 합니다. (매일 갱신)</p>
+  <b>머니 툴박스</b> · 계산 결과는 참고용이며 투자·세무 판단의 최종 책임은 이용자에게 있습니다.<br>
+  <p class="flinks"><a href=".././">홈</a> · <a href="../ipo/">공모주</a> · <a href="../dividend/">배당</a> · <a href="../tax/">고향사랑</a> · <a href="../refund/">환급·세금</a> · <a href="../finance/">금융계산</a> · <a href="../life/">일상툴박스</a> · <a href="../guides/">가이드</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../terms.html">이용약관</a> · <span class="fmail">문의 rargg1223@gmail.com</span></p>
+  <span class="copy">© HarvestLab · 무단 복제 금지</span>
+</footer>
+<script>
+(function(){
+'use strict';
+
+/* ======================= CALC START (순수 계산 함수) ======================= */
+var DAY = 86400000;
+var DOW = ['일','월','화','수','목','금','토'];
+
+function comma(n){
+  if (n === null || n === undefined || isNaN(n)) return '0';
+  var neg = n < 0; n = Math.abs(Math.round(n));
+  var s = String(n), out = '', i;
+  for (i = 0; i < s.length; i++){
+    if (i > 0 && (s.length - i) % 3 === 0) out += ',';
+    out += s.charAt(i);
+  }
+  return (neg ? '-' : '') + out;
+}
+function won(n){ return comma(n) + '원'; }
+function f1(n){ return (Math.round(n * 10) / 10).toFixed(1); }
+function f2(n){ return (Math.round(n * 100) / 100).toFixed(2); }
+function clamp(n, lo, hi){ return Math.max(lo, Math.min(hi, n)); }
+
+function dparse(s){
+  if (!s) return null;
+  var p = String(s).split('-');
+  if (p.length < 3) return null;
+  return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+}
+function midnight(x){ return new Date(x.getFullYear(), x.getMonth(), x.getDate()); }
+function addDays(x, n){ var d = new Date(x.getTime()); d.setDate(d.getDate() + n); return d; }
+function isBiz(x){ var w = x.getDay(); return w !== 0 && w !== 6; }
+function shiftBiz(x, n){
+  var d = new Date(x.getTime()), step = n < 0 ? -1 : 1, k = Math.abs(n), guard = 0;
+  while (k > 0 && guard < 400){
+    d = addDays(d, step); guard++;
+    if (isBiz(d)) k--;
+  }
+  return d;
+}
+function dayDiff(a, b){ return Math.round((midnight(a) - midnight(b)) / DAY); }
+function ymd(x){
+  var m = x.getMonth() + 1, d = x.getDate();
+  return x.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (d < 10 ? '0' + d : d);
+}
+function md(x){ return (x.getMonth() + 1) + '.' + (x.getDate() < 10 ? '0' + x.getDate() : x.getDate()); }
+function dow(x){ return DOW[x.getDay()]; }
+
+/* --- 공모주 --- */
+function ipoView(it, today){
+  var t0 = midnight(today || new Date());
+  if (it.state === 'withdrawn') return { k:'change', tone:'muted', tag:'철회', dd:null, line:'공모 철회' };
+  if (it.state === 'delayed') return { k:'change', tone:'amber', tag:'연기', dd:null, line: it.delay_to || '일정 연기' };
+  if (it.sub_start && it.sub_end){
+    var s = dparse(it.sub_start), e = dparse(it.sub_end), n1 = dayDiff(s, t0), n2 = dayDiff(e, t0);
+    if (n1 > 0) return { k:'sub', tone:'em', tag:'청약예정', dd:{ n:n1, label:'시작' }, sortDate:it.sub_start, line:'청약 ' + md(s) + ' ~ ' + md(e) };
+    if (n2 >= 0) return { k:'sub', tone:'navy', tag:'청약중', dd:{ n:n2, label:'마감' }, sortDate:it.sub_end, line:'청약 ' + md(s) + ' ~ ' + md(e) };
+    return { k:'sub', tone:'muted', tag:'청약마감', dd:null, sortDate:it.sub_end, line:'청약 ' + md(s) + ' ~ ' + md(e) };
+  }
+  if (it.sub_end){
+    var e2 = dparse(it.sub_end), n3 = dayDiff(e2, t0);
+    if (n3 >= 0) return { k:'sub', tone:'navy', tag:'청약중', dd:{ n:n3, label:'마감' }, sortDate:it.sub_end, line:'청약 마감 ' + md(e2) };
+    return { k:'sub', tone:'muted', tag:'청약마감', dd:null, sortDate:it.sub_end, line:'청약 마감 ' + md(e2) };
+  }
+  if (it.listing_date){
+    var l = dparse(it.listing_date), n4 = dayDiff(l, t0);
+    if (n4 > 0) return { k:'listing', tone:'em', tag:'상장예정', dd:{ n:n4, label:'상장' }, sortDate:it.listing_date, line:'상장 ' + md(l) };
+    if (n4 === 0) return { k:'listing', tone:'navy', tag:'오늘 상장', dd:{ n:0, label:'상장' }, sortDate:it.listing_date, line:'상장 ' + md(l) };
+    return { k:'listing', tone:'muted', tag:'상장', dd:null, sortDate:it.listing_date, line:'상장 ' + md(l) };
+  }
+  return { k:'change', tone:'muted', tag:'확인', dd:null, sortDate:'9999-99-99', line:'일정 확인 중' };
+}
+
+/* --- 배당 --- */
+function dividend(o){
+  var gross = Math.max(0, o.dps) * Math.max(0, o.shares);
+  var invested = Math.max(0, o.price) * Math.max(0, o.shares);
+  var yieldPct = invested > 0 ? (gross / invested) * 100 : 0;
+  var tax = gross * 0.154;
+  var general = gross - tax;
+  var taxable = Math.max(0, gross - Math.max(0, o.isaLimit || 0));
+  var isaTax = taxable * 0.099;
+  var isa = gross - isaTax;
+  var total = gross + Math.max(0, o.other || 0);
+  return {
+    gross: gross, yieldPct: yieldPct, tax: tax, general: general,
+    isa: isa, isaTax: isaTax, saving: isa - general,
+    total: total, over: total > 20000000, overBy: Math.max(0, total - 20000000)
+  };
+}
+
+/* --- 배당락 데드라인 --- */
+function deadline(o){
+  var rd = dparse(o.recordDate);
+  if (!rd) return null;
+  var rec = rd;
+  if (o.market === 'KR' && !isBiz(rec)) rec = shiftBiz(rec, -1);      // 휴일이면 직전 영업일
+  var settle = o.market === 'US' ? 1 : 2;
+  var exDate = shiftBiz(rec, -1);          // 배당락일: 기준일 1영업일 전
+  var lastBuy = shiftBiz(exDate, -1);      // 배당락 전날까지 매수해야 배당
+  var t0 = midnight(o.today || new Date());
+  return {
+    record: rec, exDate: exDate, lastBuy: lastBuy, settle: settle,
+    fromToday: dayDiff(lastBuy, t0)
+  };
+}
+
+/* --- 월세 세액공제 --- */
+function rent(o){
+  var annual = Math.max(0, o.monthly) * clamp(o.months, 0, 12);
+  var capLeft = Math.max(0, 10000000 - Math.max(0, o.spouse || 0));
+  var base = Math.min(annual, capLeft);
+  var rate = 0;
+  if (o.salary > 0 && o.salary <= 55000000) rate = 0.17;
+  else if (o.salary > 55000000 && o.salary <= 80000000) rate = 0.15;
+  var eligible = !!o.house && !!o.addr && !!o.size && !!o.name && rate > 0;
+  return {
+    annual: annual, capLeft: capLeft, base: base, rate: rate,
+    credit: eligible ? base * rate : 0, eligible: eligible
+  };
+}
+
+/* --- 고향사랑기부금 --- */
+function donation(o){
+  var g = Math.max(0, o.amount || 0);
+  var first = Math.min(g, 100000);
+  var mid = Math.max(0, Math.min(g, 200000) - 100000);
+  var top = Math.max(0, g - 200000);
+  var topRate = o.disaster ? 0.33 : 0.165;
+  var credit = first * 1 + mid * 0.44 + top * topRate;
+  var gift = g * 0.3;
+  var net = credit + gift - g;
+  return {
+    amount: g, credit: credit, gift: gift, net: net,
+    cost: Math.max(0, g - credit), effRate: g > 0 ? (net / g) * 100 : 0
+  };
+}
+
+/* --- 기프티콘 잔액 환불 --- */
+function refund(o){
+  var face = Math.max(0, o.face || o.paid || 0);
+  var paid = Math.max(0, o.paid || face);
+  var used = Math.max(0, o.used || 0);
+  var ratio = face > 0 ? clamp(used / face, 0, 1) : 0;
+  var balance = Math.max(0, paid * (1 - ratio));
+  var threshold = face <= 10000 ? 0.8 : 0.6;
+  var days = (o.buyDate && o.today) ? dayDiff(o.today, dparse(o.buyDate)) : null;
+  var within7 = days !== null && days >= 0 && days <= 7;
+  var aged = days !== null && days > 365 * 5;
+  var expired = !!o.expired;
+
+  var needMore = Math.max(0, Math.ceil(face * threshold) - used);
+  var res = { ratio: ratio, balance: balance, face: face, needMore: needMore, threshold: threshold,
+              days: days, within7: within7, aged: aged, expired: expired,
+              can: false, cash: 0, point: 0, fee: 0, reason: '' };
+
+  if (aged){ res.can = false; res.reason = 'aged'; return res; }
+  if (within7 && !expired){
+    res.can = true; res.cash = paid; res.point = paid; res.fee = 0; res.reason = 'week';
+    return res;
+  }
+  if (!expired){
+    if (ratio >= threshold){
+      res.can = true; res.cash = balance; res.point = balance; res.fee = 0; res.reason = 'valid';
+    } else {
+      res.can = false; res.reason = 'threshold';
+    }
+    return res;
+  }
+  var rate = balance > 50000 ? 0.95 : 0.9;
+  res.can = true; res.cash = balance * rate; res.point = balance; res.fee = balance - balance * rate;
+  res.reason = 'expired';
+  return res;
+}
+
+/* --- 퇴직금 --- */
+function incomeTaxOn(base){
+  var t = [
+    [14000000, 0.06, 0],
+    [50000000, 0.15, 1260000],
+    [88000000, 0.24, 5760000],
+    [150000000, 0.35, 15440000],
+    [300000000, 0.38, 19940000],
+    [500000000, 0.40, 25940000],
+    [1000000000, 0.42, 35940000],
+    [Infinity, 0.45, 65940000]
+  ], i;
+  for (i = 0; i < t.length; i++){
+    if (base <= t[i][0]) return Math.max(0, base * t[i][1] - t[i][2]);
+  }
+  return 0;
+}
+function severance(o){
+  var days = Math.max(0, o.days || 0);
+  var avg = Math.max(0, o.avgDaily || 0);
+  var gross = avg * 30 * days / 365;
+  // 근속연수: 총근속월수 ÷ 12 (1월 미만은 1월, 1년 미만은 1년으로 봄)
+  var years = days > 0 ? Math.max(1, Math.ceil(days / 30.4375) / 12) : 0;
+  var deduct;
+  if (years > 20) deduct = 40000000 + (years - 20) * 3000000;
+  else if (years > 10) deduct = 15000000 + (years - 10) * 2500000;
+  else if (years > 5) deduct = 5000000 + (years - 5) * 2000000;
+  else deduct = years * 1000000;
+  var converted = years > 0 ? Math.max(0, gross - deduct) * 12 / years : 0;
+  var convDeduct;
+  if (converted <= 8000000) convDeduct = converted;
+  else if (converted <= 70000000) convDeduct = 8000000 + (converted - 8000000) * 0.6;
+  else if (converted <= 100000000) convDeduct = 45200000 + (converted - 70000000) * 0.55;
+  else if (converted <= 300000000) convDeduct = 61700000 + (converted - 100000000) * 0.45;
+  else convDeduct = 151700000 + (converted - 300000000) * 0.35;
+  var base = Math.max(0, converted - convDeduct);
+  var incomeTax = years > 0 ? incomeTaxOn(base) / 12 * years : 0;
+  var localTax = incomeTax * 0.1;
+  var totalTax = incomeTax + localTax;
+  return {
+    days: days, years: years, avgDaily: avg, gross: gross, deduct: deduct,
+    converted: converted, convDeduct: convDeduct, base: base,
+    incomeTax: incomeTax, localTax: localTax, totalTax: totalTax,
+    net: Math.max(0, gross - totalTax),
+    effRate: gross > 0 ? (totalTax / gross) * 100 : 0
+  };
+}
+
+/* --- 대출 상환 방식 비교 --- */
+function loan(o){
+  var P = Math.max(0, o.principal || 0);
+  var ratePct = Math.max(0, o.rate || 0);
+  var n = Math.max(1, Math.round(o.months || 1));
+  var i = ratePct / 100 / 12;
+  var eqMonthly = i > 0 ? P * i / (1 - Math.pow(1 + i, -n)) : P / n;
+  var eqTotal = eqMonthly * n;
+  var eqInt = eqTotal - P;
+  var prPay = P / n;
+  var prFirst = prPay + P * i;
+  var prLast = prPay + prPay * i;
+  var prInt = i * P * (n + 1) / 2;
+  var blMonthly = P * i;
+  var blInt = blMonthly * n;
+  return {
+    principal: P, rate: ratePct, months: n, monthlyRate: i,
+    eq: { monthly: eqMonthly, total: eqTotal, interest: eqInt },
+    pr: { first: prFirst, last: prLast, total: P + prInt, interest: prInt },
+    bl: { monthly: blMonthly, total: P + blInt, interest: blInt },
+    save: eqInt - prInt
+  };
+}
+
+/* --- 예적금 세후 --- */
+function savings(o){
+  var n = Math.max(1, Math.round(o.months || 1));
+  var ratePct = Math.max(0, o.rate || 0);
+  var r = ratePct / 100;
+  var amt = Math.max(0, o.amount || 0);
+  var principal, interest;
+  if (o.mode === 'save'){
+    principal = amt * n;
+    interest = amt * (r / 12) * n * (n + 1) / 2;
+  } else {
+    principal = amt;
+    interest = principal * r * n / 12;
+  }
+  var tax = interest * 0.154;
+  return {
+    months: n, rate: ratePct, principal: principal, interest: interest,
+    tax: tax, net: principal + interest - tax,
+    exempt: principal + interest, save: tax,
+    overLimit: principal > 50000000
+  };
+}
+
+var Calc = { dividend: dividend, deadline: deadline, rent: rent, donation: donation, refund: refund, ipo: ipoView, severance: severance, loan: loan, savings: savings };
+/* ======================= CALC END ======================= */
+
+/* ======================= 데이터 ======================= */
+var DATA = {
+  updated_at: "2026-12-13T15:10:00+09:00",
+  source: "38커뮤니케이션 공모일정 · DART 공시 · KRX·SEIBro 공시 · 각 증권사 공지",
+  ipos: [
+    { name:"데스틴파워", market:"코스닥", sub_start:"2026-12-11", sub_end:"2026-12-14", price:6000, broker:"한국투자증권", min_shares:10,
+      note:"확정공모가 6,000원(희망밴드 하단 미만) · 기관 경쟁률 217.02:1 · 최소 10주 증거금 3만 원" },
+    { name:"제논", market:"코스닥", sub_start:"2026-12-14", sub_end:"2026-12-15", price:8000, broker:"삼성증권", min_shares:10,
+      note:"확정공모가 8,000원(희망밴드 9,700~12,200원 하회) · 11/24~25 청약에서 12/14~15로 연기된 일정" },
+    { name:"엠디에스코리아", market:"코스닥", sub_start:"2026-12-14", sub_end:"2026-12-15", price:11500, broker:"미래에셋증권", min_shares:10,
+      note:"확정공모가 11,500원" },
+    { name:"우리투자스팩1호", market:"코스닥", listing_date:"2026-12-14", price:2000, broker:"우리투자증권",
+      note:"기업인수목적회사(스팩) · 공모가 2,000원 고정 · 청약은 12/02~03에 마감(증거금률 100%)" },
+    { name:"KTE", state:"withdrawn", note:"2026-12-10 공모 철회" },
+    { name:"이나인페이", state:"delayed", delay_to:"2027년 1월", note:"당초 12/16~17 청약 예정 → 2027년 1월로 연기" },
+    { name:"범한메카텍", state:"delayed", delay_to:"2027년 1월", note:"2027년 1월로 연기" }
+  ]
+};
+
+/* ======================= 유틸 ======================= */
+function $(id){ return document.getElementById(id); }
+function chk(id){ var e = $(id); return !!(e && e.checked); }
+function qsa(sel, root){ return (root || document).querySelectorAll(sel); }
+function txt(id, s){ var e = $(id); if (e) e.textContent = s; }
+function html(id, s){ var e = $(id); if (e) e.innerHTML = s; }
+function show(id, on){ var e = $(id); if (!e) return; if (on) e.classList.remove('hidden'); else e.classList.add('hidden'); }
+function num(id){
+  var e = $(id); if (!e) return 0;
+  var v = String(e.value || '').replace(/[^0-9.]/g, '');
+  var n = parseFloat(v);
+  return isNaN(n) ? 0 : n;
+}
+function esc(s){
+  return String(s === null || s === undefined ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+var raf = (typeof requestAnimationFrame === 'function')
+  ? requestAnimationFrame : function(f){ setTimeout(f, 16); };
+
+function roll(id, value, suffix){
+  var el = $(id); if (!el) return;
+  var to = Math.round(value);
+  var from = (typeof el.__v === 'number') ? el.__v : to;
+  el.__v = to;
+  var unit = '<em>' + (suffix || '원') + '</em>';
+  el.innerHTML = comma(to) + unit;
+  if (from === to || typeof requestAnimationFrame !== 'function') return;
+  var start = (new Date()).getTime();
+  function frame(){
+    var p = Math.min(1, ((new Date()).getTime() - start) / 340);
+    var e = 1 - Math.pow(1 - p, 3);
+    el.innerHTML = comma(from + (to - from) * e) + unit;
+    if (p < 1) raf(frame);
+    else el.innerHTML = comma(to) + unit;
+  }
+  frame();
+}
+
+/* ======================= 탭 ======================= */
+function activate(name){
+  var i, tabs = qsa('.tab'), panels = qsa('.panel');
+  for (i = 0; i < tabs.length; i++){
+    var on = tabs[i].getAttribute('data-tab') === name;
+    if (on) tabs[i].classList.add('on'); else tabs[i].classList.remove('on');
+    tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  for (i = 0; i < panels.length; i++){
+    if (panels[i].id === 'panel-' + name) panels[i].classList.add('on');
+    else panels[i].classList.remove('on');
+  }
+  if (typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0, 0);
+}
+
+/* ======================= 공모주 렌더 ======================= */
+var flt = 'all', dayPick = null;
+
+function eventsOn(dateStr){
+  var out = [], i, it;
+  for (i = 0; i < DATA.ipos.length; i++){
+    it = DATA.ipos[i];
+    if (it.state) continue;
+    if (it.sub_start && it.sub_end){
+      if (dateStr >= it.sub_start && dateStr <= it.sub_end){ out.push(it); continue; }
+    }
+    if (it.sub_end && !it.sub_start && dateStr === it.sub_end){ out.push(it); continue; }
+    if (it.listing_date === dateStr){ out.push(it); }
+  }
+  return out;
+}
+
+function renderFilters(){
+  var i, it, v, counts = { all: DATA.ipos.length, sub:0, listing:0, change:0 };
+  for (i = 0; i < DATA.ipos.length; i++){
+    it = DATA.ipos[i];
+    v = ipoView(it);
+    counts[v.k] = (counts[v.k] || 0) + 1;
+  }
+  var chips = qsa('#ipoFilters .chip');
+  for (i = 0; i < chips.length; i++){
+    var key = chips[i].getAttribute('data-filter');
+    var b = chips[i].querySelector('b');
+    if (b) b.textContent = counts[key] || 0;
+    if (key === flt && !dayPick) chips[i].classList.add('on'); else chips[i].classList.remove('on');
+  }
+  var sub = counts.sub || 0, lst = counts.listing || 0, chg = counts.change || 0;
+  html('ipoStats',
+    '<div class="stat"><span>청약 진행·예정</span><b>' + sub + '<i>건</i></b></div>' +
+    '<div class="stat"><span>상장 예정</span><b>' + lst + '<i>건</i></b></div>' +
+    '<div class="stat"><span>일정 변경</span><b>' + chg + '<i>건</i></b></div>');
+}
+
+function renderRail(){
+  var t0 = midnight(new Date()), i, d, ev, out = '';
+  for (i = 0; i < 7; i++){
+    d = addDays(t0, i);
+    ev = eventsOn(ymd(d));
+    var cls = 'day';
+    if (i === 0) cls += ' today';
+    if (dayPick === ymd(d)) cls += ' on';
+    out += '<button class="' + cls + '" data-date="' + ymd(d) + '" aria-label="' + md(d) + ' ' + dow(d) + '요일">' +
+      '<u>' + dow(d) + '</u><b>' + d.getDate() + '</b>' +
+      '<i>' + (ev.length ? ev.length + '건' : '') + '</i></button>';
+  }
+  html('weekRail', out);
+}
+
+function renderList(){
+  var rank = { 0:0, 1:1, 2:2, 3:3 }, items = [], i, it, v;
+  var pickEv = dayPick ? eventsOn(dayPick) : null;
+  for (i = 0; i < DATA.ipos.length; i++){
+    it = DATA.ipos[i];
+    v = ipoView(it);
+    if (pickEv){
+      if (pickEv.indexOf(it) < 0) continue;
+    } else if (flt !== 'all' && v.k !== flt){
+      continue;
+    }
+    var ord = 3;
+    if (v.k === 'sub') ord = (v.dd && v.tone === 'navy') ? 0 : 1;
+    else if (v.k === 'listing') ord = 2;
+    items.push({ it: it, v: v, ord: ord });
+  }
+  items.sort(function(a, b){
+    if (a.ord !== b.ord) return a.ord - b.ord;
+    var da = a.v.sortDate || '', db = b.v.sortDate || '';
+    if (da !== db) return da < db ? -1 : 1;
+    return (a.it.name || '').localeCompare(b.it.name || '');
+  });
+
+  if (!items.length){
+    html('ipoList', '<div class="card" style="text-align:center;color:var(--ink-3);font-size:13px;padding:26px 16px">' +
+      (dayPick ? md(dparse(dayPick)) + '에는 잡힌 일정이 없습니다.' : '해당하는 일정이 없습니다.') + '</div>');
+    return;
+  }
+
+  var out = '';
+  for (i = 0; i < items.length; i++){
+    it = items[i].it; v = items[i].v;
+    var meta = [];
+    if (v.k !== 'change') meta.push(v.line);
+    if (it.price) meta.push('공모가 ' + comma(it.price) + '원');
+    if (it.broker) meta.push(it.broker);
+    var ddHtml = '';
+    if (v.dd){
+      var n = v.dd.n, lab = v.dd.label;
+      var ddTxt = n === 0 ? 'D-DAY' : (n > 0 ? 'D-' + n : 'D+' + (-n));
+      var cls2 = n <= 1 ? 'hot' : (n <= 3 ? 'soon' : '');
+      ddHtml = '<div class="dd ' + cls2 + '"><b>' + ddTxt + '</b><span>' + lab + '</span></div>';
+    } else {
+      ddHtml = '<div class="dd mute"><b>' + v.tag + '</b><span>&nbsp;</span></div>';
+    }
+    out += '<article class="ipo t-' + v.tone + '" data-price="' + (it.price || 0) + '" data-name="' + esc(it.name) + '">' +
+      '<div class="ipo-head">' +
+        '<div class="nm">' + esc(it.name) + (it.market ? '<em>' + esc(it.market) + '</em>' : '') + '</div>' +
+        ddHtml +
+      '</div>' +
+      '<div class="meta">' + meta.map(function(m){ return '<span>' + esc(m) + '</span>'; }).join('') + '</div>' +
+      (it.note ? '<p class="nt">' + esc(it.note) + '</p>' : '') +
+      '</article>';
+  }
+  html('ipoList', out);
+}
+
+function renderSource(){
+  var u = DATA.updated_at ? String(DATA.updated_at).slice(0, 10).replace(/-/g, '.') : '-';
+  txt('updDate', u);
+  txt('updCount', DATA.ipos.length);
+  txt('ipoSource', '데이터 기준 ' + u + ' · 출처: ' + (DATA.source || '-') + ' · 지난 일정은 자동으로 흐려집니다.');
+
+  var st = $('updStale');
+  if (!st) return;
+  var t = DATA.updated_at ? new Date(DATA.updated_at).getTime() : NaN;
+  var age = isNaN(t) ? 0 : Math.floor(((new Date()).getTime() - t) / DAY);
+  if (age > 2){
+    st.textContent = '데이터 ' + age + '일 지남 · 갱신 필요';
+    st.classList.remove('hidden');
+    st.classList.add('alert');
+  } else {
+    st.textContent = '';
+    st.classList.add('hidden');
+    st.classList.remove('alert');
+  }
+}
+
+function renderIpo(){
+  renderFilters();
+  renderRail();
+  renderList();
+  renderSource();
+}
+
+/* ======================= 계산기 렌더 ======================= */
+function calcSim(){
+  var price = num('smPrice'), shares = num('smShares'), rate = num('smRate'), ret = num('smRet');
+  var depRate = parseFloat($('smDep') ? $('smDep').value : '0.5') || 0.5;
+  var ev = Math.max(1, rate);
+  var deposit = shares * price * depRate;
+  var prop = shares / ev;
+  var total = 1 + prop;
+  var gain = total * price * (ret / 100);
+  var roi = deposit > 0 ? (gain / deposit) * 100 : 0;
+  var need = Math.ceil(ev);
+  var needDep = need * price * depRate;
+
+  roll('smDeposit', deposit, '원');
+  txt('smEq', shares >= 1 ? '1주 (추첨)' : '0주');
+  txt('smProp', f2(prop) + '주');
+  txt('smTotal', f1(total) + '주');
+  txt('smGain', won(gain));
+  txt('smRoi', f1(roi) + '%');
+  txt('smNeed', comma(need) + '주 / ' + won(needDep));
+}
+
+function calcDiv(){
+  var r = Calc.dividend({
+    dps: num('dvDps'), shares: num('dvShares'), price: num('dvPrice'),
+    other: num('dvOther'), isaLimit: parseFloat($('dvIsa') ? $('dvIsa').value : '2000000') || 0
+  });
+  roll('dvGeneralWon', r.general);
+  txt('dvGross', won(r.gross));
+  txt('dvYield', f2(r.yieldPct) + '%');
+  txt('dvIsaWon', won(r.isa));
+  txt('dvSaving', won(r.saving));
+  txt('dvTax', won(r.tax));
+  txt('dvMonthly', won(r.general / 12));
+
+  if (r.over){
+    show('dvWarn', true);
+    txt('dvWarnText', '올해 금융소득(이자·배당) 합계가 ' + won(r.total) + '으로 2,000만 원을 ' +
+      won(r.overBy) + ' 넘습니다. 초과분은 다른 소득과 합산해 6.6~45% 종합과세로 정산되고, 원천징수된 15.4%는 기납부세액으로 차감됩니다. ' +
+      '건강보험료도 함께 오릅니다 — 직장가입자는 보수외소득 연 2,000만 원 초과분에 소득월액보험료가 붙고, 지역가입자·피부양자는 자격이 흔들릴 수 있습니다.');
+  } else {
+    show('dvWarn', false);
+  }
+}
+
+function calcDeadline(){
+  var market = 'KR';
+  var segs = qsa('#dlMarket button');
+  var i;
+  for (i = 0; i < segs.length; i++){
+    if (segs[i].classList.contains('on')) market = segs[i].getAttribute('data-market');
+  }
+  var el = $('dlDate');
+  var dateStr = el ? el.value : '';
+  var r = Calc.deadline({ market: market, recordDate: dateStr, today: new Date() });
+  if (!r){
+    txt('dlEx', '-'); txt('dlLast', '-'); txt('dlDday', '-');
+    txt('dlRec', '-'); txt('dlNote', '배당기준일을 선택해 주세요.');
+    return;
+  }
+  txt('dlEx', md(r.exDate));
+  txt('dlExDow', dow(r.exDate) + '요일');
+  txt('dlLast', md(r.lastBuy));
+  txt('dlLastDow', dow(r.lastBuy) + '요일');
+  txt('dlRec', md(r.record) + ' (' + dow(r.record) + ')');
+  txt('dlSettle', market === 'US' ? 'T+1 (2024년 5월부터)' : 'T+2');
+  var n = r.fromToday;
+  var ddayTxt, cls;
+  if (n > 0){ ddayTxt = 'D-' + n; cls = 'soon'; }
+  else if (n === 0){ ddayTxt = 'D-DAY'; cls = 'hot'; }
+  else { ddayTxt = '지났습니다 (D+' + (-n) + ')'; cls = 'mute'; }
+  var head = $('dlDday');
+  if (head){ head.textContent = ddayTxt; head.style.color = (n < 0 ? '#8aa7bd' : (n <= 1 ? '#ff9b8f' : '#7ef0c0')); }
+  txt('dlNote', market === 'KR'
+    ? '한국은 결제 T+2라서 배당기준일 2영업일 전까지 사야 주주명부에 이름이 올라갑니다. 배당기준일이 휴일이면 직전 영업일이 기준이 됩니다. (공휴일·임시휴장은 반영하지 않았으니 증권사 공지로 확인하세요.)'
+    : '미국은 배당락일(ex-date) 전날까지 매수해야 배당을 받습니다. 배당기준일 하루 전이 배당락일이고, 결제는 T+1입니다. (미국 공휴일은 반영하지 않았습니다.)');
+}
+
+function calcRent(){
+  var r = Calc.rent({
+    salary: num('rtSalary'), monthly: num('rtMonthly'), months: num('rtMonths'), spouse: num('rtSpouse'),
+    house: chk('cHouse'), addr: chk('cAddr'), size: chk('cSize'), name: chk('cName')
+  });
+  roll('rtCredit', r.credit);
+  txt('rtAnnual', won(r.annual));
+  txt('rtBase', won(r.base));
+  txt('rtRate', r.rate > 0 ? Math.round(r.rate * 100) + '%' : '대상 아님');
+  txt('rtCapLeft', won(r.capLeft));
+
+  var items = [
+    { ok: chk('cHouse'), t: '12월 31일 기준 무주택 세대주(세대원)' },
+    { ok: chk('cAddr'), t: '임대차계약서 주소와 주민등록 주소 일치(전입신고)' },
+    { ok: chk('cSize'), t: '국민주택규모 85㎡ 이하 또는 기준시가 4억 원 이하' },
+    { ok: chk('cName'), t: '본인 명의 계약 + 본인 지출(계좌이체 증빙)' },
+    { ok: r.rate > 0, t: r.rate > 0
+        ? '총급여 8,000만 원 이하 (' + Math.round(r.rate * 100) + '% 구간)'
+        : '총급여 8,000만 원 초과 — 공제 대상 아님' }
+  ];
+  var out = '';
+  for (var i = 0; i < items.length; i++){
+    out += '<li class="' + (items[i].ok ? '' : 'no') + '">' + esc(items[i].t) + '</li>';
+  }
+  if (r.annual > r.base && r.capLeft < 10000000){
+    out += '<li class="no">부부 합산 한도 1,000만 원을 넘어 공제 대상 금액이 줄었습니다</li>';
+  }
+  html('rtConds', out);
+}
+
+function calcDonation(){
+  var r = Calc.donation({ amount: num('dnAmount'), disaster: chk('dnDisaster') });
+  roll('dnNet', r.net);
+  txt('dnCredit', won(r.credit));
+  txt('dnGift', won(r.gift));
+  txt('dnCost', won(r.cost));
+  txt('dnRate', f1(r.effRate) + '%');
+
+  var list = [10000, 50000, 100000, 200000, 300000, 1000000];
+  var rows = '', i, d;
+  for (i = 0; i < list.length; i++){
+    d = Calc.donation({ amount: list[i], disaster: chk('dnDisaster') });
+    rows += '<tr><td>' + comma(list[i]) + '</td><td>' + comma(d.credit) + '</td><td>' + comma(d.gift) +
+      '</td><td class="' + (d.net > 0 ? 'pos' : '') + '">' + (d.net > 0 ? '+' : '') + comma(d.net) + '</td></tr>';
+  }
+  html('dnTableBody', rows);
+}
+
+function calcRefund(){
+  var expired = false;
+  var segs = qsa('#rfState button');
+  for (var i = 0; i < segs.length; i++){
+    if (segs[i].classList.contains('on')) expired = segs[i].getAttribute('data-exp') === '1';
+  }
+  var dateEl = $('rfDate');
+  var r = Calc.refund({
+    face: num('rfFace'), paid: num('rfPaid'), used: num('rfUsed'),
+    expired: expired, buyDate: dateEl ? dateEl.value : '', today: new Date()
+  });
+
+  var pctUsed = Math.round(r.ratio * 100);
+  var bar = $('rfBar');
+  if (bar) bar.style.width = (r.ratio * 100) + '%';
+  var mark = $('rfMark');
+  if (mark) mark.style.left = (r.threshold * 100) + '%';
+  txt('rfUsedLab', '사용률 ' + pctUsed + '%');
+  txt('rfThreshLab', '환불 기준 ' + Math.round(r.threshold * 100) + '%');
+
+  roll('rfCash', r.cash);
+  txt('rfBal', won(r.balance));
+  txt('rfPoint', won(r.point));
+  txt('rfFee', won(r.fee));
+  txt('rfExpire', r.days === null ? '구매일 입력' : (r.days > 1825 ? '소멸' : Math.floor((1825 - r.days) / 365) + '년 ' + Math.floor(((1825 - r.days) % 365) / 30) + '개월'));
+
+  show('rfInfo', false);
+  show('rfWarn', false);
+
+  if (!r.can){
+    show('rfWarn', true);
+    if (r.reason === 'aged'){
+      txt('rfWarnTitle', '소멸시효 5년이 지났습니다');
+      txt('rfWarnBody', '구매일(충전일)부터 5년이 지나면 상사채권 소멸시효로 환불을 요구할 수 없습니다. 발행사가 자발적으로 사용을 허용한 경우에만 쓸 수 있습니다.');
+    } else if (r.reason === 'threshold'){
+      txt('rfWarnTitle', '아직 환불 기준에 못 미칩니다');
+      txt('rfWarnBody', '유효기간 안에는 액면가의 ' + Math.round(r.threshold * 100) + '% 이상을 써야 잔액을 돌려받습니다. 지금은 ' + pctUsed + '%를 썼습니다. ' +
+        won(r.needMore) + '어치를 더 쓰면 요건을 채웁니다. 유효기간이 지나면 5년 안에 90~95%를 청구할 수 있습니다.');
+    }
+  } else {
+    show('rfInfo', true);
+    if (r.reason === 'week'){
+      txt('rfInfoTitle', '구매 7일 이내 — 전액 환불');
+      txt('rfInfoBody', '구매일부터 7일 안에는 청약철회로 결제액 전액을 돌려받습니다. 위 금액은 7일 이내 기준입니다.');
+    } else if (r.reason === 'valid'){
+      txt('rfInfoTitle', '유효기간 내 — 잔액 전액 환불');
+      txt('rfInfoBody', '사용률이 기준을 넘어 잔액을 그대로 돌려받습니다. 현금이 어려우면 포인트로 받아도 금액은 같습니다.');
+    } else {
+      txt('rfInfoTitle', '유효기간 경과 — 5년 안에 청구');
+      txt('rfInfoBody', '잔액 5만 원 이하 90%, 5만 원 초과 95%가 현금 환불 기준입니다. 현금 대신 포인트로 받으면 100% 전액입니다.');
+    }
+  }
+}
+
+/* ======================= 금융 탭 ======================= */
+function segPick(id, attr, fallback){
+  var btns = qsa('#' + id + ' button'), i;
+  for (i = 0; i < btns.length; i++){
+    if (btns[i].classList.contains('on')) return btns[i].getAttribute(attr);
+  }
+  return fallback;
+}
+function wrapOn(id, on){
+  var e = $(id); if (!e) return;
+  if (on) e.classList.remove('hidden'); else e.classList.add('hidden');
+}
+
+function calcSeverance(){
+  var mode = segPick('svMode', 'data-mode', 'monthly');
+  var inEl = $('svInDate'), outEl = $('svOutDate');
+  var d0 = (inEl && inEl.value) ? dparse(inEl.value) : null;
+  var d1 = (outEl && outEl.value) ? dparse(outEl.value) : null;
+  var days = (d0 && d1) ? dayDiff(d1, d0) : 0;
+  if (days < 0) days = 0;
+  var avg = mode === 'daily' ? num('svDaily') : (num('svMonthly') * 3 / 91);
+  var r = Calc.severance({ days: days, avgDaily: avg });
+
+  roll('svNet', r.net);
+  txt('svGross', won(r.gross));
+  txt('svTenure', r.days > 0 ? f2(r.years) + '년 / ' + won(r.avgDaily) : '날짜 입력');
+  txt('svDeduct', won(r.deduct));
+  txt('svConv', won(r.converted));
+  txt('svConvDeduct', won(r.convDeduct));
+  txt('svBase', won(r.base));
+  txt('svTax', won(r.totalTax));
+  txt('svEff', f2(r.effRate) + '%');
+
+  if (r.days === 0){
+    show('svWarn', true);
+    txt('svWarnBody', '입사일과 퇴사일을 널으면 재직일수와 근속연수를 자동으로 계산합니다. 퇴사일이 입사일보다 빠르면 모두 0으로 계산됩니다.');
+  } else if (r.days < 365){
+    show('svWarn', true);
+    txt('svWarnBody', '재직일수 ' + comma(r.days) + '일. 근로자퇴직급여 보장법상 계속근로기간 1년 미만이면 법정 퇴직금 지급 대상이 아닙니다(사규로 더 줄 수는 있습니다). 위 숫자는 참고용입니다.');
+  } else {
+    show('svWarn', false);
+  }
+}
+
+function calcLoan(){
+  var r = Calc.loan({ principal: num('lnPrincipal'), rate: num('lnRate'), months: num('lnMonths') });
+  roll('lnMonthly', r.eq.monthly);
+  txt('lnTotal', won(r.eq.total));
+  txt('lnInterest', won(r.eq.interest));
+  txt('lnPrFirst', won(r.pr.first));
+  txt('lnPrLast', won(r.pr.last));
+  txt('lnBl', won(r.bl.monthly));
+  txt('lnSave', won(r.save));
+
+  html('lnTableBody',
+    '<tr><td class="lbl">원리금균등</td><td>' + comma(r.eq.monthly) + '</td><td>' + comma(r.eq.interest) + '</td><td>' + comma(r.eq.total) + '</td></tr>' +
+    '<tr><td class="lbl">원금균등</td><td class="sm">' + comma(r.pr.first) + '</td><td class="pos">' + comma(r.pr.interest) + '</td><td>' + comma(r.pr.total) + '</td></tr>' +
+    '<tr><td class="lbl">만기일시</td><td>' + comma(r.bl.monthly) + '</td><td>' + comma(r.bl.interest) + '</td><td>' + comma(r.bl.total) + '</td></tr>');
+}
+
+function calcSavings(){
+  var mode = segPick('sgMode', 'data-mode', 'deposit');
+  var r = Calc.savings({ mode: mode, amount: num('sgAmount'), rate: num('sgRate'), months: num('sgMonths') });
+  roll('sgNet', r.net);
+  txt('sgBase', won(r.principal));
+  txt('sgInt', won(r.interest));
+  txt('sgTax', won(r.tax));
+  txt('sgExempt', won(r.exempt));
+  txt('sgSave', won(r.save));
+  txt('sgAmountLab', mode === 'save' ? '월 납입액' : '예치 원금');
+
+  if (r.overLimit){
+    show('sgWarn', true);
+    txt('sgWarnBody', '원금 합계 ' + won(r.principal) + '이 비과세 종합저축 1인 한도 5,000만 원을 넘습니다. 넘는 원금에서 나오는 이자는 15.4%가 과세되므로 실제 비과세 수령액은 표시 금액보다 적습니다.');
+  } else {
+    show('sgWarn', false);
+  }
+}
+
+/* ======================= 초기화 ======================= */
+function setDefaults(){
+  var t = new Date();
+  var y = t.getFullYear();
+  var dl = $('dlDate'); if (dl && !dl.value) dl.value = y + '-12-31';
+  var rf = $('rfDate'); if (rf && !rf.value) rf.value = ymd(addDays(t, -40));
+  var si = $('svInDate'); if (si && !si.value) si.value = ymd(addDays(t, -1826));
+  var so = $('svOutDate'); if (so && !so.value) so.value = ymd(t);
+}
+
+function wire(){
+  var i;
+  qsa('.tab').forEach(function(b){
+    b.addEventListener('click', function(){ activate(b.getAttribute('data-tab')); });
+  });
+
+  qsa('#ipoFilters .chip').forEach(function(c){
+    c.addEventListener('click', function(){
+      flt = c.getAttribute('data-filter');
+      dayPick = null;
+      renderFilters(); renderRail(); renderList();
+    });
+  });
+
+  var rail = $('weekRail');
+  if (rail) rail.addEventListener('click', function(ev){
+    var t = ev.target;
+    while (t && t !== rail && !t.getAttribute('data-date')) t = t.parentNode;
+    if (!t || t === rail) return;
+    var d = t.getAttribute('data-date');
+    dayPick = (dayPick === d) ? null : d;
+    renderFilters(); renderRail(); renderList();
+  });
+
+  var list = $('ipoList');
+  if (list) list.addEventListener('click', function(ev){
+    var t = ev.target;
+    while (t && t !== list && !t.getAttribute('data-price')) t = t.parentNode;
+    if (!t || t === list) return;
+    var p = t.getAttribute('data-price');
+    var pi = $('smPrice');
+    if (pi && p && Number(p) > 0){
+      pi.value = p;
+      calcSim();
+      var sh = $('smShares'); if (sh) sh.value = '10';
+      pi.classList.add('pop');
+      setTimeout(function(){ pi.classList.remove('pop'); }, 300);
+    }
+  });
+
+  ['smPrice','smShares','smRate','smRet'].forEach(function(id){
+    var e = $(id); if (!e) return;
+    e.addEventListener('input', function(){ e.value = e.value.replace(/[^0-9]/g, ''); calcSim(); });
+  });
+  if ($('smDep')) $('smDep').addEventListener('change', calcSim);
+
+  ['dvDps','dvShares','dvPrice','dvOther'].forEach(function(id){
+    var e = $(id); if (!e) return;
+    e.addEventListener('input', function(){ e.value = e.value.replace(/[^0-9]/g, ''); calcDiv(); });
+  });
+  if ($('dvIsa')) $('dvIsa').addEventListener('change', calcDiv);
+
+  qsa('#dlMarket button').forEach(function(b){
+    b.addEventListener('click', function(){
+      qsa('#dlMarket button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      calcDeadline();
+    });
+  });
+  if ($('dlDate')) $('dlDate').addEventListener('change', calcDeadline);
+
+  ['rtSalary','rtMonthly','rtMonths','rtSpouse'].forEach(function(id){
+    var e = $(id); if (!e) return;
+    e.addEventListener('input', function(){ e.value = e.value.replace(/[^0-9]/g, ''); calcRent(); });
+  });
+  ['cHouse','cAddr','cSize','cName'].forEach(function(id){
+    if ($(id)) $(id).addEventListener('change', calcRent);
+  });
+
+  if ($('dnAmount')) $('dnAmount').addEventListener('input', function(){
+    var e = $('dnAmount'); e.value = e.value.replace(/[^0-9]/g, ''); calcDonation();
+  });
+  if ($('dnDisaster')) $('dnDisaster').addEventListener('change', calcDonation);
+
+  ['rfFace','rfPaid','rfUsed'].forEach(function(id){
+    var e = $(id); if (!e) return;
+    e.addEventListener('input', function(){ e.value = e.value.replace(/[^0-9]/g, ''); calcRefund(); });
+  });
+  if ($('rfDate')) $('rfDate').addEventListener('change', calcRefund);
+  qsa('#rfState button').forEach(function(b){
+    b.addEventListener('click', function(){
+      qsa('#rfState button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      calcRefund();
+    });
+  });
+
+  ['svInDate','svOutDate'].forEach(function(id){
+    var e = $(id); if (!e) return;
+    e.addEventListener('change', calcSeverance);
+  });
+  ['svMonthly','svDaily'].forEach(function(id){
+    var e = $(id); if (!e) return;
+    e.addEventListener('input', function(){ e.value = e.value.replace(/[^0-9]/g, ''); calcSeverance(); });
+  });
+  qsa('#svMode button').forEach(function(b){
+    b.addEventListener('click', function(){
+      qsa('#svMode button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      var monthly = b.getAttribute('data-mode') !== 'daily';
+      wrapOn('svMonthlyWrap', monthly);
+      wrapOn('svDailyWrap', !monthly);
+      calcSeverance();
+    });
+  });
+
+  ['lnPrincipal','lnMonths'].forEach(function(id){
+    var e = $(id); if (!e) return;
+    e.addEventListener('input', function(){ e.value = e.value.replace(/[^0-9]/g, ''); calcLoan(); });
+  });
+  if ($('lnRate')) $('lnRate').addEventListener('input', function(){
+    var e = $('lnRate'); e.value = e.value.replace(/[^0-9.]/g, ''); calcLoan();
+  });
+
+  ['sgAmount','sgMonths'].forEach(function(id){
+    var e = $(id); if (!e) return;
+    e.addEventListener('input', function(){ e.value = e.value.replace(/[^0-9]/g, ''); calcSavings(); });
+  });
+  if ($('sgRate')) $('sgRate').addEventListener('input', function(){
+    var e = $('sgRate'); e.value = e.value.replace(/[^0-9.]/g, ''); calcSavings();
+  });
+  qsa('#sgMode button').forEach(function(b){
+    b.addEventListener('click', function(){
+      qsa('#sgMode button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      calcSavings();
+    });
+  });
+}
+
+function boot(){
+  setDefaults();
+  renderIpo();
+  calcSim();
+  calcDiv();
+  calcDeadline();
+  calcRent();
+  calcDonation();
+  calcRefund();
+  calcSeverance();
+  calcLoan();
+  calcSavings();
+  wire();
+}
+
+boot();
+
+/* 정적 배포 시 data/schedule.json(또는 data.json)이 있으면 최신 데이터로 다시 그립니다.
+   (미니앱에서는 네트워크가 막혀 있어 내장 데이터를 그대로 사용합니다.) */
+var HOSTS = ['harvestlabb.github.io', 'localhost', '127.0.0.1'];
+if (typeof fetch === 'function' && typeof location !== 'undefined' &&
+    /^https?:$/.test(location.protocol) && HOSTS.indexOf(location.hostname) >= 0){
+  (function(){
+    var paths = ['../data/schedule.json', '../data.json'], i = 0;
+    function next(){
+      if (i >= paths.length) return;
+      var p = paths[i++];
+      try{
+        fetch(p, { cache: 'no-store' })
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(j){
+            if (j && j.ipos && j.ipos.length){ DATA = j; renderIpo(); }
+            else next();
+          })
+          .catch(function(){ next(); });
+      }catch(e){ next(); }
+    }
+    next();
+  })();
+}
+
+/* ======================= 저작권 보호 (복사·드래그·단축키) ======================= */
+function freeEdit(t){
+  if (!t || !t.closest) return false;
+  return !!t.closest('input, textarea, select, .selectable');
+}
+document.addEventListener('contextmenu', function(e){
+  if (freeEdit(e.target)) return;
+  e.preventDefault();
+});
+document.addEventListener('dragstart', function(e){
+  if (freeEdit(e.target)) return;
+  e.preventDefault();
+});
+document.addEventListener('keydown', function(e){
+  var t = e.target;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
+  var k = (e.key || '').toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && (k === 'c' || k === 'a' || k === 's' || k === 'p')) e.preventDefault();
+});
+
+if (typeof window !== 'undefined' && window.__MT__ === undefined) window.__MT__ = { Calc: Calc, DATA: DATA };
+
+})();
+</script>
+</body>
+</html>

@@ -53,15 +53,34 @@ h3{font-size:14.5px;margin:16px 0 6px}
 .mail{display:inline-block;font-family:var(--mono);font-size:14px;background:var(--em-soft);color:var(--em);border-radius:8px;padding:3px 8px;text-decoration:none;font-weight:600}
 footer{max-width:720px;margin:0 auto;padding:0 16px 46px;font-size:12px;color:var(--ink-3);line-height:1.7}
 footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line);margin-right:10px}
+.wm{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;-webkit-user-select:none;user-select:none;color:var(--ink);opacity:.05}
+@media (prefers-color-scheme: dark){ .wm{color:#dfeaf3} }
+footer .copy{display:block;margin-top:8px;font-weight:700;letter-spacing:.02em;color:var(--ink-2)}
 </style>
 </head>
 <body>
+
+<svg class="wm" id="wm" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <defs>
+    <pattern id="wmPat" width="300" height="122" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="0" y="16" font-size="12.5" font-weight="700" font-family="Pretendard, 'Malgun Gothic', sans-serif" letter-spacing="1.2" fill="currentColor">© HarvestLab · 무단 복제 금지</text>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#wmPat)"/>
+</svg>
 
 <header class="top">
   <div class="in">
     <a class="brand" href="./"><span class="mark">₩</span> 머니 툴박스</a>
     <nav aria-label="사이트 메뉴">
-      <a href="./">계산기</a>
+      <a href="./">홈</a>
+      <a href="ipo/">공모주</a>
+      <a href="dividend/">배당</a>
+      <a href="tax/">고향사랑</a>
+      <a href="refund/">환급·세금</a>
+      <a href="finance/">금융계산</a>
+      <a href="life/">일상툴박스</a>
+      <a href="guides/">가이드</a>
       <a href="about.html">소개</a>
       <a href="privacy.html" aria-current="page">개인정보처리방침</a>
       <a href="terms.html">이용약관</a>
@@ -72,7 +91,7 @@ footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--l
 <main>
   <p class="eyebrow">PRIVACY</p>
   <h1>개인정보처리방침</h1>
-  <p class="meta">시행일 2026년 12월 13일 · 최종 수정 2026년 12월 13일</p>
+  <p class="meta">시행일 2026년 12월 13일 · 최종 수정 2026년 12월 22일</p>
 
   <section class="card">
     <h2>1. 총칙</h2>
@@ -151,8 +170,9 @@ footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--l
 </main>
 
 <footer>
-  <a href="./">계산기</a><a href="about.html">소개</a><a href="terms.html">이용약관</a>
-  <p>머니 툴박스 · 계산 결과는 참고용이며 투자·세무 판단의 최종 책임은 이용자에게 있습니다.</p>
+  <a href="./">홈</a><a href="ipo/">공모주</a><a href="dividend/">배당</a><a href="tax/">고향사랑</a><a href="refund/">환급·세금</a><a href="finance/">금융계산</a><a href="life/">일상툴박스</a><a href="guides/">가이드</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a>
+  <p>머니 툴박스 · 모든 정보와 계산 결과는 <b>참고용</b>이며, 투자·세무·법률 판단과 분쟁 해결은 세무사·변호사 등 해당 분야 전문가와 상담 후 진행하시기 바랍니다. 최종 책임은 이용자에게 있습니다.</p>
+  <span class="copy">© HarvestLab · 무단 복제 금지</span>
 </footer>
 
 </body>

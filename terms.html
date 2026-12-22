@@ -53,15 +53,34 @@ h2{font-size:18px;margin:0 0 10px;letter-spacing:-.2px}
 .mail{display:inline-block;font-family:var(--mono);font-size:14px;background:var(--em-soft);color:var(--em);border-radius:8px;padding:3px 8px;text-decoration:none;font-weight:600}
 footer{max-width:720px;margin:0 auto;padding:0 16px 46px;font-size:12px;color:var(--ink-3);line-height:1.7}
 footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line);margin-right:10px}
+.wm{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;-webkit-user-select:none;user-select:none;color:var(--ink);opacity:.05}
+@media (prefers-color-scheme: dark){ .wm{color:#dfeaf3} }
+footer .copy{display:block;margin-top:8px;font-weight:700;letter-spacing:.02em;color:var(--ink-2)}
 </style>
 </head>
 <body>
+
+<svg class="wm" id="wm" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <defs>
+    <pattern id="wmPat" width="300" height="122" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="0" y="16" font-size="12.5" font-weight="700" font-family="Pretendard, 'Malgun Gothic', sans-serif" letter-spacing="1.2" fill="currentColor">© HarvestLab · 무단 복제 금지</text>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#wmPat)"/>
+</svg>
 
 <header class="top">
   <div class="in">
     <a class="brand" href="./"><span class="mark">₩</span> 머니 툴박스</a>
     <nav aria-label="사이트 메뉴">
-      <a href="./">계산기</a>
+      <a href="./">홈</a>
+      <a href="ipo/">공모주</a>
+      <a href="dividend/">배당</a>
+      <a href="tax/">고향사랑</a>
+      <a href="refund/">환급·세금</a>
+      <a href="finance/">금융계산</a>
+      <a href="life/">일상툴박스</a>
+      <a href="guides/">가이드</a>
       <a href="about.html">소개</a>
       <a href="privacy.html">개인정보처리방침</a>
       <a href="terms.html" aria-current="page">이용약관</a>
@@ -72,7 +91,7 @@ footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--l
 <main>
   <p class="eyebrow">TERMS</p>
   <h1>이용약관 및 면책조항</h1>
-  <p class="meta">시행일 2026년 12월 13일 · 최종 수정 2026년 12월 13일</p>
+  <p class="meta">시행일 2026년 12월 13일 · 최종 수정 2026년 12월 22일</p>
 
   <section class="card">
     <h2>제1조 (목적)</h2>
@@ -106,6 +125,7 @@ footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--l
       <li><b>환불</b> — 발행사 약관, 사용 내역, 구매 경로에 따라 적용 조항이 달라질 수 있습니다.</li>
     </ul>
     <p>법령·금리·약관은 언제든 바뀌며, 사이트의 반영이 늦을 수 있습니다. 중요한 결정 전에는 국세청(126), 금융기관, 세무사, 한국소비자원(1372) 등 공식 창구에서 확인하시기 바랍니다.</p>
+    <p><b>전문가 상담 안내</b> — 사이트는 일반적인 정보와 참고용 계산을 제공할 뿐 세무·법률·투자 자문이나 대리 상담을 하지 않습니다. 신고·납부·계약 해지·분쟁 해결처럼 권리나 의무가 달라지는 일은 세무사·변호사·손해사정사 등 해당 분야 전문가와 상담한 뒤 진행하시기 바랍니다.</p>
   </section>
 
   <section class="card">
@@ -171,8 +191,9 @@ footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--l
 </main>
 
 <footer>
-  <a href="./">계산기</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a>
-  <p>머니 툴박스 · 계산 결과는 참고용이며 투자·세무 판단의 최종 책임은 이용자에게 있습니다.</p>
+  <a href="./">홈</a><a href="ipo/">공모주</a><a href="dividend/">배당</a><a href="tax/">고향사랑</a><a href="refund/">환급·세금</a><a href="finance/">금융계산</a><a href="life/">일상툴박스</a><a href="guides/">가이드</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a>
+  <p>머니 툴박스 · 모든 정보와 계산 결과는 <b>참고용</b>이며, 투자·세무·법률 판단과 분쟁 해결은 세무사·변호사 등 해당 분야 전문가와 상담 후 진행하시기 바랍니다. 최종 책임은 이용자에게 있습니다.</p>
+  <span class="copy">© HarvestLab · 무단 복제 금지</span>
 </footer>
 
 </body>
