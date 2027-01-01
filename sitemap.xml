@@ -1,28 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- 허브 -->
-  <url><loc>https://harvestlabb.github.io/</loc><lastmod>2026-12-22</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://harvestlabb.github.io/</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <!-- 도구 6 -->
-  <url><loc>https://harvestlabb.github.io/ipo/</loc><lastmod>2026-12-22</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://harvestlabb.github.io/dividend/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://harvestlabb.github.io/tax/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://harvestlabb.github.io/refund/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://harvestlabb.github.io/finance/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://harvestlabb.github.io/life/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://harvestlabb.github.io/ipo/</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://harvestlabb.github.io/dividend/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://harvestlabb.github.io/tax/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://harvestlabb.github.io/refund/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://harvestlabb.github.io/finance/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://harvestlabb.github.io/life/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <!-- 가이드 허브 + 가이드 10편 -->
-  <url><loc>https://harvestlabb.github.io/guides/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://harvestlabb.github.io/guides/ipo-guide.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://harvestlabb.github.io/guides/dividend-tax.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://harvestlabb.github.io/guides/dividend-health-insurance.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://harvestlabb.github.io/guides/hometown-tax-credit.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://harvestlabb.github.io/guides/severance-pay-tax.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://harvestlabb.github.io/guides/loan-repayment-compare.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://harvestlabb.github.io/guides/deposit-saving-tax.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://harvestlabb.github.io/guides/gym-refund-guide.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://harvestlabb.github.io/guides/card-installment-defense.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://harvestlabb.github.io/guides/interior-rental-check.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <!-- 안내 3 -->
-  <url><loc>https://harvestlabb.github.io/about.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://harvestlabb.github.io/privacy.html</loc><lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://harvestlabb.github.io/terms.html</loc><lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://harvestlabb.github.io/guides/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://harvestlabb.github.io/guides/ipo-guide.html</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://harvestlabb.github.io/guides/dividend-tax.html</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://harvestlabb.github.io/guides/dividend-health-insurance.html</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://harvestlabb.github.io/guides/hometown-tax-credit.html</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://harvestlabb.github.io/guides/severance-pay-tax.html</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://harvestlabb.github.io/guides/loan-repayment-compare.html</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://harvestlabb.github.io/guides/deposit-saving-tax.html</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://harvestlabb.github.io/guides/gym-refund-guide.html</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://harvestlabb.github.io/guides/card-installment-defense.html</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://harvestlabb.github.io/guides/interior-rental-check.html</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <!-- 안내 3 + 문의 -->
+  <url><loc>https://harvestlabb.github.io/about.html</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://harvestlabb.github.io/privacy.html</loc><lastmod>2027-01-01</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://harvestlabb.github.io/terms.html</loc><lastmod>2027-01-01</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://harvestlabb.github.io/contact.html</loc><lastmod>2027-01-01</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

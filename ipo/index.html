@@ -8,10 +8,21 @@
 <meta name="description" content="공모주 청약 일정(D-Day)과 필요 증거금, 균등·비례 배정 기대 주수, 상장 첫날 차익을 계산하는 공모주 수익 시뮬레이터. data/schedule.json으로 일정을 갱신합니다.">
 <title>공모주 청약 일정·균등·비례 배정·수익 계산기 | 머니 툴박스</title>
 <link rel="canonical" href="https://harvestlabb.github.io/ipo/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
 <meta property="og:title" content="공모주 청약 일정·균등·비례 배정·수익 계산기 | 머니 툴박스">
 <meta property="og:description" content="공모주 청약 일정(D-Day)과 필요 증거금, 균등·비례 배정 기대 주수, 상장 첫날 차익을 계산하는 공모주 수익 시뮬레이터. data/schedule.json으로 일정을 갱신합니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://harvestlabb.github.io/ipo/">
+<meta property="og:image" content="https://harvestlabb.github.io/assets/og-harvestlab.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HarvestLab · 머니 툴박스 — 무료 생활 금융 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="공모주 청약 일정·균등·비례 배정·수익 계산기 | 머니 툴박스">
+<meta name="twitter:description" content="공모주 청약 일정(D-Day)과 필요 증거금, 균등·비례 배정 기대 주수, 상장 첫날 차익을 계산하는 공모주 수익 시뮬레이터. data/schedule.json으로 일정을 갱신합니다.">
+<meta name="twitter:image" content="https://harvestlabb.github.io/assets/og-harvestlab.png">
 <meta property="og:locale" content="ko_KR">
 <meta name="robots" content="index,follow">
 <style>
@@ -429,6 +440,92 @@ body{padding-bottom:28px}
 .crumbs a:hover{text-decoration:underline}
 
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://harvestlabb.github.io/#organization",
+      "name": "HarvestLab",
+      "url": "https://harvestlabb.github.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://harvestlabb.github.io/assets/apple-touch-icon.png",
+        "width": 180,
+        "height": 180
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://harvestlabb.github.io/ipo/#webapp",
+      "name": "공모주 청약 일정·균등·비례 배정·수익 계산기",
+      "url": "https://harvestlabb.github.io/ipo/",
+      "description": "공모주 청약 일정(D-Day)과 필요 증거금, 균등·비례 배정 기대 주수, 상장 첫날 차익을 계산하는 공모주 수익 시뮬레이터. data/schedule.json으로 일정을 갱신합니다.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "웹 브라우저 (HTML5·JavaScript)",
+      "browserRequirements": "HTML5, JavaScript",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@id": "https://harvestlabb.github.io/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://harvestlabb.github.io/#website"
+      },
+      "dateModified": "2027-01-01"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://harvestlabb.github.io/ipo/#faq",
+      "url": "https://harvestlabb.github.io/ipo/",
+      "inLanguage": "ko-KR",
+      "isPartOf": {
+        "@id": "https://harvestlabb.github.io/#website"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "최소 몇 주를 청약해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "종목별로 최소 청약 주수가 정해져 있고 보통 10주입니다. 카드의 안내 문구와 증권사 청약 화면에 표시되며, 최소 수량만 넣어도 균등배정 추첨 대상이 됩니다. 최소 수량보다 적게 넣으면 청약 자체가 되지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "경쟁률이 1,000:1이면 1주도 못 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "비례배정만 보면 10주 청약 ÷ 1,000 = 0.01주라 사실상 0입니다. 다만 균등배정이 따로 있어 추첨으로 1주를 받을 수 있습니다. 경쟁률이 높을 때는 ‘균등배정 1주’를 노리는 청약이 된다고 보면 됩니다. 실제 배정은 증권사별 균등·비례 물량 비율에 따라 달라집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "증거금 50%와 100%는 무엇이 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "100%는 청약 금액 전액을 예수금으로 넣어야 하는 방식으로, 스팩이나 수요예측이 부진했던 종목 등에 적용됩니다. 50%는 절반만 넣습니다. 배정되지 않은 금액은 청약 마감 다음 영업일에 환불되며, 증권사별로 환불 시각이 다릅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "상장 첫날 바로 팔아야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정해진 정답은 없습니다. 상장일부터 매도할 수 있고 첫날 가격 변동이 가장 큽니다. 기관 보호예수 물량이 풀리는 일정과 유통 가능 물량을 함께 확인하고, 공모가 대비 시초가가 어느 수준에서 형성됐는지를 보고 판단하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 
 <body>
@@ -625,7 +722,7 @@ body{padding-bottom:28px}
   <div class="foot-disc"><b>면책 고지</b> · 본 사이트의 공모주·배당·연말정산·퇴직금·대출·예적금 계산 결과와 일정 정보는 공개된 법령·공시·세법을 바탕으로 한 <b>참고용 시뮬레이션</b>이며, <b>특정 종목의 매수·매도 추천이나 투자 권유가 아닙니다.</b> 개인별 소득·공제 요건·시장 상황에 따라 실제 세액과 수익이 달라질 수 있으며 <b>100% 정확성이나 투자 결과를 보장하지 않습니다.</b> 실제 세무·법률·투자 판단 및 분쟁 해결은 세무사·법조인 등 해당 분야 전문가와 상담 후 진행하시기 바랍니다.</div>
   <p class="foot-src"><b>공식 출처</b> · 공모주·배당 일정은 금융감독원 전자공시시스템(DART)·한국거래소(KRX)·한국예탁결제원(SEIBro) 공시를 38커뮤니케이션 공모일정·각 증권사 공지와 대조해 정리합니다. 세금·금융 계산은 국세청 안내와 소득세법·조세특례제한법·근로자퇴직급여 보장법·고향사랑 기부금에 관한 법률·은행 여신거래기본약관을 기준으로 합니다. (매일 갱신)</p>
   <b>머니 툴박스</b> · 계산 결과는 참고용이며 투자·세무 판단의 최종 책임은 이용자에게 있습니다.<br>
-  <p class="flinks"><a href=".././">홈</a> · <a href="../ipo/">공모주</a> · <a href="../dividend/">배당</a> · <a href="../tax/">고향사랑</a> · <a href="../refund/">환급·세금</a> · <a href="../finance/">금융계산</a> · <a href="../life/">일상툴박스</a> · <a href="../guides/">가이드</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../terms.html">이용약관</a> · <span class="fmail">문의 rargg1223@gmail.com</span></p>
+  <p class="flinks"><a href=".././">홈</a> · <a href="../ipo/">공모주</a> · <a href="../dividend/">배당</a> · <a href="../tax/">고향사랑</a> · <a href="../refund/">환급·세금</a> · <a href="../finance/">금융계산</a> · <a href="../life/">일상툴박스</a> · <a href="../guides/">가이드</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../terms.html">이용약관</a> · <a href="../contact.html">연락처 안내</a> · <span class="fmail">문의 rargg1223@gmail.com</span></p>
   <span class="copy">© HarvestLab · 무단 복제 금지</span>
 </footer>
 <script>

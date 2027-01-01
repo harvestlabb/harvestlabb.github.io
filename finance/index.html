@@ -8,10 +8,21 @@
 <meta name="description" content="퇴직금 세후 실수령액(근속연수공제·환산급여공제 반영), 원리금균등·원금균등·만기일시 대출 총이자 비교, 예금·적금 세후 만기 수령액을 계산합니다.">
 <title>퇴직금 세후 실수령·대출 3방식·예적금 세후 계산기 | 머니 툴박스</title>
 <link rel="canonical" href="https://harvestlabb.github.io/finance/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
 <meta property="og:title" content="퇴직금 세후 실수령·대출 3방식·예적금 세후 계산기 | 머니 툴박스">
 <meta property="og:description" content="퇴직금 세후 실수령액(근속연수공제·환산급여공제 반영), 원리금균등·원금균등·만기일시 대출 총이자 비교, 예금·적금 세후 만기 수령액을 계산합니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://harvestlabb.github.io/finance/">
+<meta property="og:image" content="https://harvestlabb.github.io/assets/og-harvestlab.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HarvestLab · 머니 툴박스 — 무료 생활 금융 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="퇴직금 세후 실수령·대출 3방식·예적금 세후 계산기 | 머니 툴박스">
+<meta name="twitter:description" content="퇴직금 세후 실수령액(근속연수공제·환산급여공제 반영), 원리금균등·원금균등·만기일시 대출 총이자 비교, 예금·적금 세후 만기 수령액을 계산합니다.">
+<meta name="twitter:image" content="https://harvestlabb.github.io/assets/og-harvestlab.png">
 <meta property="og:locale" content="ko_KR">
 <meta name="robots" content="index,follow">
 <style>
@@ -429,6 +440,92 @@ body{padding-bottom:28px}
 .crumbs a:hover{text-decoration:underline}
 
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://harvestlabb.github.io/#organization",
+      "name": "HarvestLab",
+      "url": "https://harvestlabb.github.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://harvestlabb.github.io/assets/apple-touch-icon.png",
+        "width": 180,
+        "height": 180
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://harvestlabb.github.io/finance/#webapp",
+      "name": "퇴직금 세후 실수령·대출 3방식·예적금 세후 계산기",
+      "url": "https://harvestlabb.github.io/finance/",
+      "description": "퇴직금 세후 실수령액(근속연수공제·환산급여공제 반영), 원리금균등·원금균등·만기일시 대출 총이자 비교, 예금·적금 세후 만기 수령액을 계산합니다.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "웹 브라우저 (HTML5·JavaScript)",
+      "browserRequirements": "HTML5, JavaScript",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@id": "https://harvestlabb.github.io/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://harvestlabb.github.io/#website"
+      },
+      "dateModified": "2027-01-01"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://harvestlabb.github.io/finance/#faq",
+      "url": "https://harvestlabb.github.io/finance/",
+      "inLanguage": "ko-KR",
+      "isPartOf": {
+        "@id": "https://harvestlabb.github.io/#website"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "퇴직금 세금이 생각보다 적게 나오는 이유는?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "퇴직소득세는 근속연수공제와 환산급여공제로 과세표준을 두 번 줄이고, 기본세율을 적용한 세액을 12로 나눠 근속연수를 곱하는 방식(연분연승)입니다. 받은 돈을 한 해 소득처럼 보고 세율을 매기지 않기 때문에 근속이 길수록 실효세율이 낮아집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "원리금균등과 원금균등 중 무엇이 유리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "총이자는 원금균등이 적지만 초반 상환액이 커집니다. 매달 부담을 일정하게 가져가려면 원리금균등, 총이자를 줄이려면 원금균등입니다. 중도상환 계획이 있다면 남은 원금이 빨리 줄어드는 원금균등이 유리한 경우가 많습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "적금 이자가 예금보다 적어 보이는 이유는?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "적금은 마지막에 넣은 돈의 예치기간이 1개월뿐이라 평균 예치기간이 절반 수준입니다. 12개월 적금의 총이자는 같은 금리·같은 총액을 예금에 넣었을 때의 절반 정도가 정상입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "비과세 종합저축은 아무나 가입할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "만 65세 이상, 장애인, 독립유공자·국가유공자, 5·18민주유공자, 북한이탈주민, 소년소녀가장 등 요건을 채워야 합니다. 1인 5,000만 원 한도이고 은행 창구에서 신청하며, 한도를 넘는 부분의 이자에는 15.4%가 과세됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 
 <body>
@@ -690,7 +787,7 @@ body{padding-bottom:28px}
   <div class="foot-disc"><b>면책 고지</b> · 본 사이트의 공모주·배당·연말정산·퇴직금·대출·예적금 계산 결과와 일정 정보는 공개된 법령·공시·세법을 바탕으로 한 <b>참고용 시뮬레이션</b>이며, <b>특정 종목의 매수·매도 추천이나 투자 권유가 아닙니다.</b> 개인별 소득·공제 요건·시장 상황에 따라 실제 세액과 수익이 달라질 수 있으며 <b>100% 정확성이나 투자 결과를 보장하지 않습니다.</b> 실제 세무·법률·투자 판단 및 분쟁 해결은 세무사·법조인 등 해당 분야 전문가와 상담 후 진행하시기 바랍니다.</div>
   <p class="foot-src"><b>공식 출처</b> · 공모주·배당 일정은 금융감독원 전자공시시스템(DART)·한국거래소(KRX)·한국예탁결제원(SEIBro) 공시를 38커뮤니케이션 공모일정·각 증권사 공지와 대조해 정리합니다. 세금·금융 계산은 국세청 안내와 소득세법·조세특례제한법·근로자퇴직급여 보장법·고향사랑 기부금에 관한 법률·은행 여신거래기본약관을 기준으로 합니다. (매일 갱신)</p>
   <b>머니 툴박스</b> · 계산 결과는 참고용이며 투자·세무 판단의 최종 책임은 이용자에게 있습니다.<br>
-  <p class="flinks"><a href=".././">홈</a> · <a href="../ipo/">공모주</a> · <a href="../dividend/">배당</a> · <a href="../tax/">고향사랑</a> · <a href="../refund/">환급·세금</a> · <a href="../finance/">금융계산</a> · <a href="../life/">일상툴박스</a> · <a href="../guides/">가이드</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../terms.html">이용약관</a> · <span class="fmail">문의 rargg1223@gmail.com</span></p>
+  <p class="flinks"><a href=".././">홈</a> · <a href="../ipo/">공모주</a> · <a href="../dividend/">배당</a> · <a href="../tax/">고향사랑</a> · <a href="../refund/">환급·세금</a> · <a href="../finance/">금융계산</a> · <a href="../life/">일상툴박스</a> · <a href="../guides/">가이드</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../terms.html">이용약관</a> · <a href="../contact.html">연락처 안내</a> · <span class="fmail">문의 rargg1223@gmail.com</span></p>
   <span class="copy">© HarvestLab · 무단 복제 금지</span>
 </footer>
 <script>
